@@ -341,6 +341,33 @@ export const ISA_B = {
   'sh3add':     { isa: 'RV32B', fmt:  'R-type', funct7: '0010000', funct3: '110', opcode: OPCODE.OP      },
   'sh3add.uw':  { isa: 'RV64B', fmt:  'R-type', funct7: '0010000', funct3: '110', opcode: OPCODE.OP_32   },
   'slli.uw':    { isa: 'RV64B', fmt:  'I-type', funct7: '000010' , funct3: '001', opcode: OPCODE.OP_32   },
+
+  // Zbb instructions
+  'andn':   { isa: 'RV32B', fmt: 'R-Type', funct7: '0100000', funct3: '111', opcode: OPCODE.OP        },
+  'orn':    { isa: 'RV32B', fmt: 'R-Type', funct7: '0100000', funct3: '110', opcode: OPCODE.OP        },
+  'xnor':   { isa: 'RV32B', fmt: 'R-Type', funct7: '0100000', funct3: '100', opcode: OPCODE.OP        },
+  'clz':    { isa: 'RV32B', fmt: 'R-Type', funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM    },
+  'clzw':   { isa: 'RV64B', fmt: 'R-Type', funct7: '0110000', funct3: '001', opcode: OPCODE.OP_32     },
+  'ctz':    { isa: 'RV32B', fmt: 'R-Type', funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM    },
+  'ctzw':   { isa: 'RV64B', fmt: 'R-Type', funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM_32 },
+  'cpop':   { isa: 'RV32B', fmt: 'R-Type', funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM    },
+  'cpopw':  { isa: 'RV64B', fmt: 'R-Type', funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM_32 },
+  'max':    { isa: 'RV32B', fmt: 'R-Type', funct7: '0000101', funct3: '110', opcode: OPCODE.OP        },
+  'maxu':   { isa: 'RV32B', fmt: 'R-Type', funct7: '0000101', funct3: '111', opcode: OPCODE.OP        },
+  'min':    { isa: 'RV32B', fmt: 'R-Type', funct7: '0000101', funct3: '100', opcode: OPCODE.OP        },
+  'minu':   { isa: 'RV32B', fmt: 'R-Type', funct7: '0000101', funct3: '101', opcode: OPCODE.OP        },
+  'sext.b': { isa: 'RV32B', fmt: 'R-Type', funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM    },
+  'sext.h': { isa: 'RV32B', fmt: 'R-Type', funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM    },
+  'zext.h': { isa: 'RV32B', fmt: 'R-Type', funct7: '0000100', funct3: '100', opcode: OPCODE.OP        },
+  'rol':    { isa: 'RV32B', fmt: 'R-Type', funct7: '0110000', funct3: '001', opcode: OPCODE.OP        },
+  'rolw':   { isa: 'RV64B', fmt: 'R-Type', funct7: '0110000', funct3: '001', opcode: OPCODE.OP        },
+  'rolw':   { isa: 'RV64B', fmt: 'R-Type', funct7: '0110000', funct3: '001', opcode: OPCODE.OP_32     },
+  'ror':    { isa: 'RV32B', fmt: 'R-Type', funct7: '0110000', funct3: '101', opcode: OPCODE.OP        },
+  'rori':   { isa: 'RV32B', fmt: 'R-Type', funct7: '0110000', funct3: '101', opcode: OPCODE.OP_IMM    },
+  'roriw':  { isa: 'RV64B', fmt: 'R-Type', funct7: '0110000', funct3: '101', opcode: OPCODE.OP_IMM_32 },
+  'rorw':   { isa: 'RV64B', fmt: 'R-Type', funct7: '0110000', funct3: '101', opcode: OPCODE.OP_32     },
+  'orc.b':  { isa: 'RV32B', fmt: 'R-Type', funct7: '0010100', funct3: '101', opcode: OPCODE.OP_IMM    },
+  'rev8':   { isa: 'RV32B', fmt: 'R-Type', funct7: '0110101', funct3: '101', opcode: OPCODE.OP        },
 };
 
 // A instruction set
