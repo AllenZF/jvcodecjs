@@ -370,6 +370,44 @@ export const ISA_B = {
   'rev8':   { isa: 'RV32B', fmt: 'R-Type', funct7: '0110101', funct3: '101', opcode: OPCODE.OP        },
 };
 
+//Zba 
+const ISA_B = {
+  'add.uw':    {funct7: '0000100', funct3: '000', opcode: OPCODE.OP_32     },
+  'sh1add':    {funct7: '0010000', funct3: '000', opcode: OPCODE.OP        },
+  'sh2add':    {funct7: '0010000', funct3: '001', opcode: OPCODE.OP        },
+  'sh3add':    {funct7: '0010000', funct3: '010', opcode: OPCODE.OP        },
+  'sh1add.uw': {funct7: '0010000', funct3: '100', opcode: OPCODE.OP_32     },
+  'sh2add.uw': {funct7: '0010000', funct3: '101', opcode: OPCODE.OP_32     },
+  'sh3add.uw': {funct7: '0010000', funct3: '110', opcode: OPCODE.OP_32     },
+  'slli.us':   {funct7:  '000010', funct3: '001', opcode: OPCODE.OP_IMM_32 },
+
+  //Zbb 
+  'andn':      {funct7: '0100000', funct3: '111', opcode: OPCODE.OP},
+  'orn':       {funct7: '0100000', funct3: '110', opcode: OPCODE.OP},
+  'xnor':      {funct7: '0100000', funct3: '100', opcode: OPCODE.OP},
+  'clz':       {funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM},
+  'clzw':      {funct7: '0110000', funct3: '001', opcode: OPCODE.OP},
+  'ctz':       {funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM},
+  'ctzw':      {funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM_32},
+  'cpop':      {funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM},
+  'cpopw':     {funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM_32},
+  'max':       {funct7: '0000101', funct3: '110', opcode: OPCODE.OP},
+  'maxu':      {funct7: '0000101', funct3: '111', opcode: OPCODE.OP},
+  'min':       {funct7: '0000101', funct3: '100', opcode: OPCODE.OP},
+  'minu':      {funct7: '0100101', funct3: '101', opcode: OPCODE.OP},
+  'sext.b':    {funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM},
+  'sext.h':    {funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM},
+  'zext.h':    {funct7: '0000000', funct3: '100', opcode: OPCODE.OP},
+  'rol':       {funct7: '0110000', funct3: '001', opcode: OPCODE.OP},
+  'rolw':      {funct7: '0110000', funct3: '001', opcode: OPCODE.OP_32},
+  'ror':       {funct7: '0110000', funct3: '101', opcode: OPCODE.OP},
+  'rori':      {funct7: '0110000', funct3: '101', opcode: OPCODE.OP_IMM},
+  'roriw':     {funct7: '0110000', funct3: '101', opcode: OPCODE.OP_IMM_32},
+  'rorw':      {funct7: '0110000', funct3: '101', opcode: OPCODE.OP_32},
+  'orc.b':     {funct7: '001010000111', funct3: '101', opcode: OPCODE.OP_IMM},
+  'rev8':      {funct7: '011010011000', funct3: '101', opcode: OPCODE.OP_IMM},
+};
+
 // A instruction set
 export const ISA_A = {
   'lr.w':      { isa: 'RV32A', fmt: 'R-type', funct5: '00010', funct3: '010', opcode: OPCODE.AMO },
