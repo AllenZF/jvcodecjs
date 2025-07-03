@@ -368,6 +368,11 @@ export const ISA_B = {
   'rorw':   { isa: 'RV64B', fmt: 'R-Type', funct7: '0110000', funct3: '101', opcode: OPCODE.OP_32     },
   'orc.b':  { isa: 'RV32B', fmt: 'R-Type', funct7: '0010100', funct3: '101', opcode: OPCODE.OP_IMM    },
   'rev8':   { isa: 'RV32B', fmt: 'R-Type', funct7: '0110101', funct3: '101', opcode: OPCODE.OP        },
+
+  //Zbc
+  'clmul':   { isa: 'RV32B', fmt: 'R-Type', funct7: '0000101', funct3: '001', opcode: OPCODE.OP        },
+  'clmulh':  { isa: 'RV32B', fmt: 'R-Type', funct7: '0000101', funct3: '011', opcode: OPCODE.OP        },
+  'clmulr':  { isa: 'RV32B', fmt: 'R-Type', funct7: '0000101', funct3: '010', opcode: OPCODE.OP        },
 };
 
 //Zba 
@@ -382,28 +387,28 @@ const ISA_B = {
   'slli.us':   {funct7:  '000010', funct3: '001', opcode: OPCODE.OP_IMM_32 },
 
   //Zbb 
-  'andn':      {funct7: '0100000', funct3: '111', opcode: OPCODE.OP},
-  'orn':       {funct7: '0100000', funct3: '110', opcode: OPCODE.OP},
-  'xnor':      {funct7: '0100000', funct3: '100', opcode: OPCODE.OP},
-  'clz':       {funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM},
-  'clzw':      {funct7: '0110000', funct3: '001', opcode: OPCODE.OP},
-  'ctz':       {funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM},
-  'ctzw':      {funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM_32},
-  'cpop':      {funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM},
-  'cpopw':     {funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM_32},
-  'max':       {funct7: '0000101', funct3: '110', opcode: OPCODE.OP},
-  'maxu':      {funct7: '0000101', funct3: '111', opcode: OPCODE.OP},
-  'min':       {funct7: '0000101', funct3: '100', opcode: OPCODE.OP},
-  'minu':      {funct7: '0100101', funct3: '101', opcode: OPCODE.OP},
-  'sext.b':    {funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM},
-  'sext.h':    {funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM},
-  'zext.h':    {funct7: '0000000', funct3: '100', opcode: OPCODE.OP},
-  'rol':       {funct7: '0110000', funct3: '001', opcode: OPCODE.OP},
-  'rolw':      {funct7: '0110000', funct3: '001', opcode: OPCODE.OP_32},
-  'ror':       {funct7: '0110000', funct3: '101', opcode: OPCODE.OP},
-  'rori':      {funct7: '0110000', funct3: '101', opcode: OPCODE.OP_IMM},
-  'roriw':     {funct7: '0110000', funct3: '101', opcode: OPCODE.OP_IMM_32},
-  'rorw':      {funct7: '0110000', funct3: '101', opcode: OPCODE.OP_32},
+  'andn':      {funct7: '0100000', funct3: '111', opcode: OPCODE.OP        },
+  'orn':       {funct7: '0100000', funct3: '110', opcode: OPCODE.OP        },
+  'xnor':      {funct7: '0100000', funct3: '100', opcode: OPCODE.OP        },
+  'clz':       {funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM    },
+  'clzw':      {funct7: '0110000', funct3: '001', opcode: OPCODE.OP        },
+  'ctz':       {funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM    },
+  'ctzw':      {funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM_32 },
+  'cpop':      {funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM    },
+  'cpopw':     {funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM_32 },
+  'max':       {funct7: '0000101', funct3: '110', opcode: OPCODE.OP        },
+  'maxu':      {funct7: '0000101', funct3: '111', opcode: OPCODE.OP        },
+  'min':       {funct7: '0000101', funct3: '100', opcode: OPCODE.OP        },
+  'minu':      {funct7: '0100101', funct3: '101', opcode: OPCODE.OP        },
+  'sext.b':    {funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM    },
+  'sext.h':    {funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM    },
+  'zext.h':    {funct7: '0000000', funct3: '100', opcode: OPCODE.OP        },
+  'rol':       {funct7: '0110000', funct3: '001', opcode: OPCODE.OP        },
+  'rolw':      {funct7: '0110000', funct3: '001', opcode: OPCODE.OP_32     },
+  'ror':       {funct7: '0110000', funct3: '101', opcode: OPCODE.OP        },
+  'rori':      {funct7: '0110000', funct3: '101', opcode: OPCODE.OP_IMM    },
+  'roriw':     {funct7: '0110000', funct3: '101', opcode: OPCODE.OP_IMM_32 },
+  'rorw':      {funct7: '0110000', funct3: '101', opcode: OPCODE.OP_32     },
   'orc.b':     {funct7: '001010000111', funct3: '101', opcode: OPCODE.OP_IMM},
   'rev8':      {funct7: '011010011000', funct3: '101', opcode: OPCODE.OP_IMM},
 };
@@ -613,7 +618,7 @@ export const ISA_C = {
   'c.sdsp':   { isa: 'C',  xlens: 0b110, fmt: 'CSS-type', funct3: '111', uimm: true, immBits: [[5,3],[8,6]], opcode: C_OPCODE.C2 },
   'c.sqsp':   { isa: 'C',  xlens: 0b100, fmt: 'CSS-type', funct3: '101', uimm: true, immBits: [[5,4],[9,6]], opcode: C_OPCODE.C2 },
   'c.fswsp':  { isa: 'FC', xlens: 0b001, fmt: 'CSS-type', funct3: '111', uimm: true, immBits: [[5,2],[7,6]], opcode: C_OPCODE.C2 },
-  'c.fsdsp':  { isa: 'DC', xlens: 0b011, fmt: 'CSS-type', funct3: '101', uimm: true, immBits: [[5,3],[8,6]], opcode: C_OPCODE.C2 },
+  'c.fsdsp':  { isa: 'DC', xlens: 0b011, fmt: 'CSS-type', funct3: '101', uimm: true, immBits: [[5,3],[8,6]], opcode: C_OPCODE.C2 }, 
 
   // Register Based Loads and Stores
   'c.lw':     { isa: 'C',  xlens: 0b111, fmt: 'CL-type', funct3: '010', uimm: true, immBits: [[[5,3]],   [2,6]],   opcode: C_OPCODE.C0 },
@@ -707,10 +712,31 @@ export const ISA_OP = {
   [ISA_M['divu'].funct7   + ISA_M['divu'].funct3]:    'divu',
   [ISA_M['rem'].funct7    + ISA_M['rem'].funct3]:     'rem',
   [ISA_M['remu'].funct7   + ISA_M['remu'].funct3]:    'remu',
-  // RV32B
+  // RV32B 
   [ISA_B['sh1add'].funct7 + ISA_B['sh1add'].funct3]: 'sh1add',
   [ISA_B['sh2add'].funct7 + ISA_B['sh2add'].funct3]: 'sh2add',
   [ISA_B['sh3add'].funct7 + ISA_B['sh3add'].funct3]: 'sh3add',
+  [ISA_B['andn'].funct7   + ISA_B['andn'].funct3]:   'andn',
+  [ISA_B['orn'].funct7    + ISA_B['orn'].funct3]:    'orn',
+  [ISA_B['xnor'].funct7   + ISA_B['xnor'].funct3]:   'xnor',
+  [ISA_B['clz'].funct7    + ISA_B['clz'].funct3]:    'clz',
+  [ISA_B['ctz'].funct7    + ISA_B['ctz'].funct3]:    'ctz',
+  [ISA_B['cpop'].funct7   + ISA_B['cpop'].funct3]:   'cpop',
+  [ISA_B['max'].funct7    + ISA_B['max'].funct3]:    'max',
+  [ISA_B['maxu'].funct7   + ISA_B['maxu'].funct3]:   'maxu',
+  [ISA_B['min'].funct7    + ISA_B['min'].funct3]:    'min',
+  [ISA_B['minu'].funct7   + ISA_B['minu'].funct3]:   'minu',
+  [ISA_B['sext.b'].funct7 + ISA_B['sext.b'].funct3]: 'sext.b',
+  [ISA_B['sext.h'].funct7 + ISA_B['sext.h'].funct3]: 'sext.h',
+  [ISA_B['zext.h'].funct7 + ISA_B['zext.h'].funct3]: 'zext.h',
+  [ISA_B['rol'].funct7    + ISA_B['rol'].funct3]:    'rol',
+  [ISA_B['ror'].funct7    + ISA_B['ror'].funct3]:    'ror',
+  [ISA_B['rori'].funct7   + ISA_B['rori'].funct3]:   'rori',
+  [ISA_B['orc.b'].funct7  + ISA_B['orc.b'].funct3]:  'orc.b',
+  [ISA_B['rev8'].funct7   + ISA_B['rev8'].funct3]:   'rev8',
+  [ISA_B['clmul'].funct7  + ISA_B['clmul'].funct3]:  'clmul',
+  [ISA_B['clmulh'].funct7 + ISA_B['clmulh'].funct3]: 'clmulh',
+  [ISA_B['clmulr'].funct7 + ISA_B['clmulr'].funct3]: 'clmulr',
 }
 
 export const ISA_OP_32 = {
@@ -732,6 +758,12 @@ export const ISA_OP_32 = {
   [ISA_B['sh2add.uw'].funct7 + ISA_B['sh2add.uw'].funct3]:  'sh2add.uw',
   [ISA_B['sh3add.uw'].funct7 + ISA_B['sh3add.uw'].funct3]:  'sh3add.uw',
   [ISA_B['slli.uw'].funct7   + ISA_B['slli.uw'].funct3]:    'slli.uw',
+  [ISA_B['clzw'].funct7      + ISA_B['clzw'].funct3]:       'clzw',
+  [ISA_B['ctzw'].funct7      + ISA_B['ctzw'].funct3]:       'ctzw',
+  [ISA_B['cpopw'].funct7     + ISA_B['cpopw'].funct3]:      'cpopw',
+  [ISA_B['rolw'].funct7      + ISA_B['rolw'].funct3]:       'rolw',
+  [ISA_B['roriw'].funct7     + ISA_B['roriw'].funct3]:      'roriw',
+  [ISA_B['rorw'].funct7      + ISA_B['rorw'].funct3]:       'rorw',
 }
 
 export const ISA_OP_64 = {
