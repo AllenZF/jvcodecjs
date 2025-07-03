@@ -377,6 +377,7 @@ export const ISA_B = {
 
 //Zba 
 const ISA_B = {
+  //Zba
   'add.uw':    {funct7: '0000100', funct3: '000', opcode: OPCODE.OP_32     },
   'sh1add':    {funct7: '0010000', funct3: '000', opcode: OPCODE.OP        },
   'sh2add':    {funct7: '0010000', funct3: '001', opcode: OPCODE.OP        },
@@ -411,6 +412,21 @@ const ISA_B = {
   'rorw':      {funct7: '0110000', funct3: '101', opcode: OPCODE.OP_32     },
   'orc.b':     {funct7: '001010000111', funct3: '101', opcode: OPCODE.OP_IMM},
   'rev8':      {funct7: '011010011000', funct3: '101', opcode: OPCODE.OP_IMM},
+
+//Zbc
+  'clmul':     {funct7: '0000101', funct3: '001', opcode: OPCODE.OP        },
+  'clmulh':    {funct7: '0000101', funct3: '011', opcode: OPCODE.OP        }, 
+  'clmulr':    {funct7: '0000101', funct3: '010', opcode: OPCODE.OP        },
+
+//Zbs
+'bclr':        {funct7: '0100100', funct3: '001', opcode: OPCODE.OP        },
+'bclri':       {funct7: '0100100', funct3: '001', opcode: OPCODE.OP_IMM    },
+'bext':        {funct7: '0100100', funct3: '101', opcode: OPCODE.OP        },
+'bexti':       {funct7: '0100100', funct3: '101', opcode: OPCODE.OP_IMM    },
+'binv':        {funct7: '0110100', funct3: '001', opcode: OPCODE.OP        },
+'binvi':       {funct7: '0110100', funct3: '001', opcode: OPCODE.OP_IMM    },
+'bset':        {funct7: '0010100', funct3: '001', opcode: OPCODE.OP        },
+'bseti':       {funct7: '0010100', funct3: '001', opcode: OPCODE.OP_IMM    },
 };
 
 // A instruction set
@@ -737,6 +753,14 @@ export const ISA_OP = {
   [ISA_B['clmul'].funct7  + ISA_B['clmul'].funct3]:  'clmul',
   [ISA_B['clmulh'].funct7 + ISA_B['clmulh'].funct3]: 'clmulh',
   [ISA_B['clmulr'].funct7 + ISA_B['clmulr'].funct3]: 'clmulr',
+  [ISA_B['bclr'].funct7   + ISA_B['bclr'].funct3]:   'bclr',
+  [ISA_B['bclri'].funct7  + ISA_B['bclri'].funct3]:  'bclri',
+  [ISA_B['bext'].funct7   + ISA_B['bext'].funct3]:   'bext',
+  [ISA_B['bexti'].funct7  + ISA_B['bexti'].funct3]:  'bexti',
+  [ISA_B['binv'].funct7   + ISA_B['binv'].funct3]:   'binv',
+  [ISA_B['binvi'].funct7  + ISA_B['binvi'].funct3]:  'binvi',
+  [ISA_B['bset'].funct7   + ISA_B['bset'].funct3]:   'bset',
+  [ISA_B['bseti'].funct7  + ISA_B['besti'].funct3]:  'beseti',
 }
 
 export const ISA_OP_32 = {
