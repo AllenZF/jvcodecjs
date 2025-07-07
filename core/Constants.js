@@ -360,7 +360,6 @@ export const ISA_B = {
   'sext.h': { isa: 'RV32B', fmt: 'R-Type', funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM    },
   'zext.h': { isa: 'RV32B', fmt: 'R-Type', funct7: '0000100', funct3: '100', opcode: OPCODE.OP        },
   'rol':    { isa: 'RV32B', fmt: 'R-Type', funct7: '0110000', funct3: '001', opcode: OPCODE.OP        },
-  'rolw':   { isa: 'RV64B', fmt: 'R-Type', funct7: '0110000', funct3: '001', opcode: OPCODE.OP        },
   'rolw':   { isa: 'RV64B', fmt: 'R-Type', funct7: '0110000', funct3: '001', opcode: OPCODE.OP_32     },
   'ror':    { isa: 'RV32B', fmt: 'R-Type', funct7: '0110000', funct3: '101', opcode: OPCODE.OP        },
   'rori':   { isa: 'RV32B', fmt: 'R-Type', funct7: '0110000', funct3: '101', opcode: OPCODE.OP_IMM    },
@@ -369,16 +368,22 @@ export const ISA_B = {
   'orc.b':  { isa: 'RV32B', fmt: 'R-Type', funct7: '0010100', funct3: '101', opcode: OPCODE.OP_IMM    },
   'rev8':   { isa: 'RV32B', fmt: 'R-Type', funct7: '0110101', funct3: '101', opcode: OPCODE.OP        },
 
+  //Zbs insttructions
+  'bclr':    { isa: 'RV32B', fmt: 'R-Type', funct7: '0100100', funct3: '001', opcode: OPCODE.OP        },
+  'bclri':   { isa: 'RV32B', fmt: 'I-Type', funct7: '0100100', funct3: '101', opcode: OPCODE.OP_IMM    },
+  'bext':    { isa: 'RV32B', fmt: 'R-Type', funct7: '0100100', funct3: '101', opcode: OPCODE.OP        },
+  'bexti':   { isa: 'RV32B', fmt: 'I-Type', funct7: '0100100', funct3: '101', opcode: OPCODE.OP_IMM    },
+  'binv':    { isa: 'RV32B', fmt: 'R-Type', funct7: '0110100', funct3: '001', opcode: OPCODE.OP        },
+  'binvi':   { isa: 'RV32B', fmt: 'I-Type', funct7: '0110100', funct3: '001', opcode: OPCODE.OP_IMM    },
+  'bset':    { isa: 'RV32B', fmt: 'R-Type', funct7: '0010100', funct3: '001', opcode: OPCODE.OP        },
+  'bseti':   { isa: 'RV32B', fmt: 'I-Type', funct7: '0010100', funct3: '001', opcode: OPCODE.OP_IMM    },
+
   //Zbc
   'clmul':   { isa: 'RV32B', fmt: 'R-Type', funct7: '0000101', funct3: '001', opcode: OPCODE.OP        },
   'clmulh':  { isa: 'RV32B', fmt: 'R-Type', funct7: '0000101', funct3: '011', opcode: OPCODE.OP        },
   'clmulr':  { isa: 'RV32B', fmt: 'R-Type', funct7: '0000101', funct3: '010', opcode: OPCODE.OP        },
-};
 
-//Zba 
-const ISA_B = {
   //Zba
-  'add.uw':    {funct7: '0000100', funct3: '000', opcode: OPCODE.OP_32     },
   'sh1add':    {funct7: '0010000', funct3: '000', opcode: OPCODE.OP        },
   'sh2add':    {funct7: '0010000', funct3: '001', opcode: OPCODE.OP        },
   'sh3add':    {funct7: '0010000', funct3: '010', opcode: OPCODE.OP        },
@@ -634,7 +639,7 @@ export const ISA_C = {
   'c.sdsp':   { isa: 'C',  xlens: 0b110, fmt: 'CSS-type', funct3: '111', uimm: true, immBits: [[5,3],[8,6]], opcode: C_OPCODE.C2 },
   'c.sqsp':   { isa: 'C',  xlens: 0b100, fmt: 'CSS-type', funct3: '101', uimm: true, immBits: [[5,4],[9,6]], opcode: C_OPCODE.C2 },
   'c.fswsp':  { isa: 'FC', xlens: 0b001, fmt: 'CSS-type', funct3: '111', uimm: true, immBits: [[5,2],[7,6]], opcode: C_OPCODE.C2 },
-  'c.fsdsp':  { isa: 'DC', xlens: 0b011, fmt: 'CSS-type', funct3: '101', uimm: true, immBits: [[5,3],[8,6]], opcode: C_OPCODE.C2 }, 
+  'c.fsdsp':  { isa: 'DC', xlens: 0b011, fmt: 'CSS-type', funct3: '101', uimm: true, immBits: [[5,3],[8,6]], opcode: C_OPCODE.C2 },
 
   // Register Based Loads and Stores
   'c.lw':     { isa: 'C',  xlens: 0b111, fmt: 'CL-type', funct3: '010', uimm: true, immBits: [[[5,3]],   [2,6]],   opcode: C_OPCODE.C0 },
