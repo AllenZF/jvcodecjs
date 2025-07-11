@@ -340,14 +340,14 @@ export const ISA_B = {
   'sh2add.uw':  { isa: 'RV64B', fmt:  'R-type', funct7: '0010000', funct3: '100', opcode: OPCODE.OP_32   },
   'sh3add':     { isa: 'RV32B', fmt:  'R-type', funct7: '0010000', funct3: '110', opcode: OPCODE.OP      },
   'sh3add.uw':  { isa: 'RV64B', fmt:  'R-type', funct7: '0010000', funct3: '110', opcode: OPCODE.OP_32   },
-  'slli.uw':    { isa: 'RV64B', fmt:  'I-type', funct7: '000010' , funct3: '001', opcode: OPCODE.OP_32   },
+  'slli.uw':    { isa: 'RV64B', fmt:  'I-type', funct7: '0000010' , funct3: '001', opcode: OPCODE.OP_32   },
 
   // Zbb instructions
   'andn':   { isa: 'RV32B', fmt: 'R-Type', funct7: '0100000', funct3: '111', opcode: OPCODE.OP        },
   'orn':    { isa: 'RV32B', fmt: 'R-Type', funct7: '0100000', funct3: '110', opcode: OPCODE.OP        },
   'xnor':   { isa: 'RV32B', fmt: 'R-Type', funct7: '0100000', funct3: '100', opcode: OPCODE.OP        },
   'clz':    { isa: 'RV32B', fmt: 'I-Type', funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM    },
-  'clzw':   { isa: 'RV64B', fmt: 'R-Type', funct7: '0110000', funct3: '001', opcode: OPCODE.OP_32     },
+  'clzw':   { isa: 'RV64B', fmt: 'I-Type', funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM_32 },
   'ctz':    { isa: 'RV32B', fmt: 'I-Type', funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM    },
   'ctzw':   { isa: 'RV64B', fmt: 'I-Type', funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM_32 },
   'cpop':   { isa: 'RV32B', fmt: 'I-Type', funct7: '0110000', funct3: '001', opcode: OPCODE.OP_IMM    },
@@ -368,10 +368,10 @@ export const ISA_B = {
   'orc.b':  { isa: 'RV32B', fmt: 'I-Type', funct7: '0010100', funct3: '101', opcode: OPCODE.OP_IMM    },
   'rev8':   { isa: 'RV32B', fmt: 'R-Type', funct7: '0110101', funct3: '101', opcode: OPCODE.OP        },
 
-   // Zbc instructions
- 'clmul':   { isa: 'RV32B', fmt: 'R-Type', funct7: '0000101', funct3: '001', opcode: OPCODE.OP        },
- 'clmulh':  { isa: 'RV32B', fmt: 'R-Type', funct7: '0000101', funct3: '011', opcode: OPCODE.OP        },
- 'clmulr':  { isa: 'RV32B', fmt: 'R-Type', funct7: '0000101', funct3: '010', opcode: OPCODE.OP        },
+  // Zbc instructions
+  'clmul':   { isa: 'RV32B', fmt: 'R-Type', funct7: '0000101', funct3: '001', opcode: OPCODE.OP        },
+  'clmulh':  { isa: 'RV32B', fmt: 'R-Type', funct7: '0000101', funct3: '011', opcode: OPCODE.OP        },
+  'clmulr':  { isa: 'RV32B', fmt: 'R-Type', funct7: '0000101', funct3: '010', opcode: OPCODE.OP        },
 
   // Zbs instructions
   'bclr':    { isa: 'RV32B', fmt: 'R-Type', funct7: '0100100', funct3: '001', opcode: OPCODE.OP        },
@@ -688,35 +688,23 @@ export const ISA_OP = {
   [ISA_B['sh1add'].funct7 + ISA_B['sh1add'].funct3]: 'sh1add',
   [ISA_B['sh2add'].funct7 + ISA_B['sh2add'].funct3]: 'sh2add',
   [ISA_B['sh3add'].funct7 + ISA_B['sh3add'].funct3]: 'sh3add',
-  [ISA_B['andn'].funct7   + ISA_B['andn'].funct3]:   'andn',
-  [ISA_B['orn'].funct7    + ISA_B['orn'].funct3]:    'orn',
-  [ISA_B['xnor'].funct7   + ISA_B['xnor'].funct3]:   'xnor',
-  [ISA_B['clz'].funct7    + ISA_B['clz'].funct3]:    'clz',
-  [ISA_B['ctz'].funct7    + ISA_B['ctz'].funct3]:    'ctz',
-  [ISA_B['cpop'].funct7   + ISA_B['cpop'].funct3]:   'cpop',
-  [ISA_B['max'].funct7    + ISA_B['max'].funct3]:    'max',
-  [ISA_B['maxu'].funct7   + ISA_B['maxu'].funct3]:   'maxu',
-  [ISA_B['min'].funct7    + ISA_B['min'].funct3]:    'min',
-  [ISA_B['minu'].funct7   + ISA_B['minu'].funct3]:   'minu',
-  [ISA_B['sext.b'].funct7 + ISA_B['sext.b'].funct3]: 'sext.b',
-  [ISA_B['sext.h'].funct7 + ISA_B['sext.h'].funct3]: 'sext.h',
+  [ISA_B['andn'  ].funct7 + ISA_B['andn'  ].funct3]: 'andn',
+  [ISA_B['orn'   ].funct7 + ISA_B['orn'   ].funct3]: 'orn',
+  [ISA_B['xnor'  ].funct7 + ISA_B['xnor'  ].funct3]: 'xnor',
+  [ISA_B['max'   ].funct7 + ISA_B['max'   ].funct3]: 'max',
+  [ISA_B['maxu'  ].funct7 + ISA_B['maxu'  ].funct3]: 'maxu',
+  [ISA_B['min'   ].funct7 + ISA_B['min'   ].funct3]: 'min',
+  [ISA_B['minu'  ].funct7 + ISA_B['minu'  ].funct3]: 'minu',
   [ISA_B['zext.h'].funct7 + ISA_B['zext.h'].funct3]: 'zext.h',
-  [ISA_B['rol'].funct7    + ISA_B['rol'].funct3]:    'rol',
-  [ISA_B['ror'].funct7    + ISA_B['ror'].funct3]:    'ror',
-  [ISA_B['rori'].funct7   + ISA_B['rori'].funct3]:   'rori',
-  [ISA_B['orc.b'].funct7  + ISA_B['orc.b'].funct3]:  'orc.b',
-  [ISA_B['rev8'].funct7   + ISA_B['rev8'].funct3]:   'rev8',
-  [ISA_B['clmul'].funct7  + ISA_B['clmul'].funct3]:  'clmul',
+  [ISA_B['rol'   ].funct7 + ISA_B['rol'   ].funct3]: 'rol',
+  [ISA_B['ror'   ].funct7 + ISA_B['ror'   ].funct3]: 'ror',
+  [ISA_B['clmul' ].funct7 + ISA_B['clmul' ].funct3]: 'clmul',
   [ISA_B['clmulh'].funct7 + ISA_B['clmulh'].funct3]: 'clmulh',
   [ISA_B['clmulr'].funct7 + ISA_B['clmulr'].funct3]: 'clmulr',
-  [ISA_B['bclr'].funct7   + ISA_B['bclr'].funct3]:   'bclr',
-  [ISA_B['bclri'].funct7  + ISA_B['bclri'].funct3]:  'bclri',
-  [ISA_B['bext'].funct7   + ISA_B['bext'].funct3]:   'bext',
-  [ISA_B['bexti'].funct7  + ISA_B['bexti'].funct3]:  'bexti',
-  [ISA_B['binv'].funct7   + ISA_B['binv'].funct3]:   'binv',
-  [ISA_B['binvi'].funct7  + ISA_B['binvi'].funct3]:  'binvi',
-  [ISA_B['bset'].funct7   + ISA_B['bset'].funct3]:   'bset',
-  [ISA_B['bseti'].funct7  + ISA_B['besti'].funct3]:  'beseti',
+  [ISA_B['bclr'  ].funct7 + ISA_B['bclr'  ].funct3]: 'bclr',
+  [ISA_B['bext'  ].funct7 + ISA_B['bext'  ].funct3]: 'bext',
+  [ISA_B['binv'  ].funct7 + ISA_B['binv'  ].funct3]: 'binv',
+  [ISA_B['bset'  ].funct7 + ISA_B['bset'  ].funct3]: 'bset',
 }
 
 export const ISA_OP_32 = {
@@ -733,17 +721,13 @@ export const ISA_OP_32 = {
   [ISA_M['remw'].funct7  + ISA_M['remw'].funct3]:   'remw',
   [ISA_M['remuw'].funct7 + ISA_M['remuw'].funct3]:  'remuw',
   // RV64B
-  [ISA_B['add.uw'].funct7    + ISA_B['add.uw'].funct3]:     'add.uw',
-  [ISA_B['sh1add.uw'].funct7 + ISA_B['sh1add.uw'].funct3]:  'sh1add.uw',
-  [ISA_B['sh2add.uw'].funct7 + ISA_B['sh2add.uw'].funct3]:  'sh2add.uw',
-  [ISA_B['sh3add.uw'].funct7 + ISA_B['sh3add.uw'].funct3]:  'sh3add.uw',
-  [ISA_B['slli.uw'].funct7   + ISA_B['slli.uw'].funct3]:    'slli.uw',
-  [ISA_B['clzw'].funct7      + ISA_B['clzw'].funct3]:       'clzw',
-  [ISA_B['ctzw'].funct7      + ISA_B['ctzw'].funct3]:       'ctzw',
-  [ISA_B['cpopw'].funct7     + ISA_B['cpopw'].funct3]:      'cpopw',
-  [ISA_B['rolw'].funct7      + ISA_B['rolw'].funct3]:       'rolw',
-  [ISA_B['roriw'].funct7     + ISA_B['roriw'].funct3]:      'roriw',
-  [ISA_B['rorw'].funct7      + ISA_B['rorw'].funct3]:       'rorw',
+  [ISA_B['add.uw'   ].funct7 + ISA_B['add.uw'   ].funct3]:'add.uw',
+  [ISA_B['sh1add.uw'].funct7 + ISA_B['sh1add.uw'].funct3]:'sh1add.uw',
+  [ISA_B['sh2add.uw'].funct7 + ISA_B['sh2add.uw'].funct3]:'sh2add.uw',
+  [ISA_B['sh3add.uw'].funct7 + ISA_B['sh3add.uw'].funct3]:'sh3add.uw',
+  [ISA_B['zext.h'   ].funct7 + ISA_B['zext.h'   ].funct3]:'zext.h',
+  [ISA_B['rolw'     ].funct7 + ISA_B['rolw'     ].funct3]:'rolw',
+  [ISA_B['rorw'     ].funct7 + ISA_B['rorw'     ].funct3]:'rorw',
 }
 
 export const ISA_OP_64 = {
@@ -792,7 +776,27 @@ export const ISA_OP_IMM = {
   [ISA_RV32I['srli'].funct3]: {
     [ISA_RV32I['srli'].shtyp]:  'srli',
     [ISA_RV32I['srai'].shtyp]:  'srai',
-  }
+  },
+  //RV32B
+  [ISA_RV32B['ctz'   ].funct3]: 'ctz',
+  [ISA_RV32B['clz'   ].funct3]: 'clz',
+  [ISA_RV32B['cpop'  ].funct3]: 'cpop',
+  [ISA_RV32B['sext.b'].funct3]: 'sext.b',
+  [ISA_RV32B['sext.h'].funct3]: 'sext.h',
+  [ISA_RV32B['rori'  ].funct3]: 'rori',
+  [ISA_RV32B['orc.b' ].funct3]: 'orc.b',
+  [ISA_RV32B['rev8'  ].funct3]: 'rev8',
+  [ISA_RV32B['bclri' ].funct3]: 'bclri',
+  [ISA_RV32B['bexti' ].funct3]: 'bexti',
+  [ISA_RV32B['binvi' ].funct3]: 'binvi',
+  [ISA_RV32B['bseti' ].funct3]: 'bseti',
+  //RV64B
+  [ISA_RV64B['rori'  ].funct3]: 'rori',
+  [ISA_RV64B['rev8'  ].funct3]: 'rev8',
+  [ISA_RV64B['bclri' ].funct3]: 'bclri',
+  [ISA_RV64B['bexti' ].funct3]: 'bexti',
+  [ISA_RV64B['binvi' ].funct3]: 'binvi',
+  [ISA_RV64B['bseti' ].funct3]: 'bseti',
 }
 
 export const ISA_OP_IMM_32 = {
@@ -803,6 +807,12 @@ export const ISA_OP_IMM_32 = {
     [ISA_RV64I['srliw'].shtyp]: 'srliw',
     [ISA_RV64I['sraiw'].shtyp]: 'sraiw',
   }
+  //RV64B
+ [ISA_RV64B[ 'slli.uw' ].funct3]:  'slli.uw',
+ [ISA_RV64B[  'clzw'   ].funct3]:  'clzw',
+ [ISA_RV64B[  'ctzw'   ].funct3]:  'ctzw',
+ [ISA_RV64B[  'cpopw'  ].funct3]:  'cpopw',
+ [ISA_RV64B[  'roriw'  ].funct3]:  'roriw',
 }
 
 export const ISA_OP_IMM_64 = {
