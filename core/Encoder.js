@@ -311,7 +311,7 @@ export class Encoder {
     let imm = ''.padStart('0', FIELDS.i_imm_11_0.pos[1]);
 
     // Shift instruction
-    if (/^s[lr][al]i/.test(this.#mne)) {
+    if (/^s[lr][al]i/.test(this.#mne) || this.#mne === 'slli.uw') {
       // Determine shift-amount width based on opcode or config ISA
       //   For encoding, default to the widest shamt possible with the given parameters
       let shamtWidth;
@@ -327,7 +327,7 @@ export class Encoder {
       if (immediate < 0 || immediate >= (1 << shamtWidth)) {
         throw 'Invalid shamt field (out of range): "' + immediate + '"';
       }
-      const imm_11_7 = '0' + this.#inst.shtyp + '000';
+      const imm_11_7 = this.#mne === 'slli.uw' ? '0000100' : '0' + this.#inst.shtyp + '000';
       const imm_6_0 = encImm(immediate, FIELDS.i_shamt_6_0.pos[1]);
 
       imm = imm_11_7 + imm_6_0;
