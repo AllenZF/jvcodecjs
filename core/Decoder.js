@@ -246,9 +246,9 @@ export class Decoder {
     }
 
     // Set instruction's format and ISA
-    this.fmt = ISA[this.#mne].fmt;
-    this.isa = this.isa ?? ISA[this.#mne].isa;
-
+      this.fmt = ISA[this.#mne].fmt;
+      this.isa = this.isa ?? ISA[this.#mne].isa;
+    
     // Detect mismatch between ISA and configuration
     if (this.#config.ISA === COPTS_ISA.RV32I && /^RV(?:64|128)/.test(this.isa)) {
       throw `Detected ${this.isa} instruction but configuration ISA set to RV32I`;
@@ -488,17 +488,41 @@ export class Decoder {
       this.#mne = ISA_OP_IMM_64[funct3];
       opcodeName = "OP-IMM-64";
     } else if(op_imm_32) {
+      const funct7 = getBits(this.#bin, [25, 7]); 
+      if (funct3 === '001') {
+        switch (funct7) {
+          case '000000':
+            this.#mne = 'slli';
+            break;
+            case '000010':
+            this.#mne = 'slli.uw';
+            break;
+        }
+        this.rd = rd;
+        this.rs1 = rs1;
+        this.imm = getBits(this.#bin, [20, 6]);
+        return;
+      }
       // RV64I word-sized instructions
       this.#mne = ISA_OP_IMM_32[funct3];
       opcodeName = "OP-IMM-32";
-    } else {
+      if (typeof this.#mne !== 'string') { 
+        const shtyp = getBits(this.#bin, FIELDS.i_shtyp.pos);
+        this.#mne = this.#mne[shtyp];
+      if (this.#mne === undefined) {
+       this.#mne = 'unknown';
+       this.invalidInstruction = true;
+      }
+    }
+  } else {
       // All other OP-IMM instructions
       this.#mne = ISA_OP_IMM[funct3];
       opcodeName = "OP-IMM";
-    }
-    if (this.#mne === undefined) {
+    
+  if (this.#mne === undefined) { 
       throw `Detected ${opcodeName} instruction but invalid funct3 field`;
     }
+  }
 
     // Shift instructions
     let shift;
