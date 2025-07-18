@@ -340,7 +340,7 @@ export const ISA_B = {
   'sh2add.uw':  { isa: 'RV64B', fmt:  'R-type', funct7: '0010000', funct3: '100', opcode: OPCODE.OP_32    },
   'sh3add':     { isa: 'RV32B', fmt:  'R-type', funct7: '0010000', funct3: '110', opcode: OPCODE.OP       },
   'sh3add.uw':  { isa: 'RV64B', fmt:  'R-type', funct7: '0010000', funct3: '110', opcode: OPCODE.OP_32    },
-  'slli.uw':    { isa: 'RV64B', fmt:  'I-type', funct7: '0000010', funct3: '001', opcode: OPCODE.OP_IMM_32},
+  'slli.uw':    { isa: 'RV64B', fmt:  'I-type', funct7: '0000100', funct3: '001', opcode: OPCODE.OP_IMM_32},
 
   // Zbb instructions
   'andn':   { isa: 'RV32B', fmt: 'R-Type', funct7: '0100000', funct3: '111', opcode: OPCODE.OP        },
@@ -808,7 +808,7 @@ export const ISA_OP_IMM_32 = {
     [ISA_RV64I['sraiw'].shtyp]: 'sraiw',
   },
   //RV64B
- [ISA_B[ 'slli.uw' ].funct3]:  'slli.uw',
+ [ISA_B[ 'slli.uw' ].funct3]: 'slii.uw',
  [ISA_B[  'clzw'   ].funct3]:  'clzw',
  [ISA_B[  'ctzw'   ].funct3]:  'ctzw',
  [ISA_B[  'cpopw'  ].funct3]:  'cpopw',

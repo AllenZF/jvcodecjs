@@ -45,7 +45,7 @@ export class Decoder {
    * Fragments for assembly instruction rendering
    * @type {Frag[]}
    */
-  asmfrags;
+  asmFrags;
 
   /* Private members */
   #bin;
@@ -89,7 +89,7 @@ export class Decoder {
           this.#decodeOP_FP();
           break;
         case OPCODE.AMO:
-          this.#decodeAMO();
+          this.#decodeOP();
           break;
 
           // I-type
@@ -141,7 +141,6 @@ export class Decoder {
         case OPCODE.NMSUB:
           this.#decodeR4();
           break;
-
           // Invalid opcode
         default:
           throw "Invalid opcode: " + this.#opcode;
@@ -241,13 +240,20 @@ export class Decoder {
       }
     }
 
-    if (typeof this.#mne === undefined) {
+    if (typeof this.#mne === 'undefined') {
         throw "Decoder internal error";
     }
 
     // Set instruction's format and ISA
+    if (ISA[this.#mne]) {
       this.fmt = ISA[this.#mne].fmt;
       this.isa = this.isa ?? ISA[this.#mne].isa;
+    } else {
+      console.warn(`unknown instruction mnemonis: ${this.#mne}`);
+      this.fmt = 'unknown';
+      this.isa = 'unknown';
+      this.invalidInstruction = true;
+     }
     
     // Detect mismatch between ISA and configuration
     if (this.#config.ISA === COPTS_ISA.RV32I && /^RV(?:64|128)/.test(this.isa)) {
@@ -480,46 +486,42 @@ export class Decoder {
       rd = fields['rd'];
 
     // Find instruction - check opcode for RV32I vs RV64I
-    let opcodeName;
-    const op_imm_32 = this.#opcode === OPCODE.OP_IMM_32;
-    const op_imm_64 = this.#opcode === OPCODE.OP_IMM_64;
-    if(op_imm_64) {
-      // RV128I double-word-sized instructions
-      this.#mne = ISA_OP_IMM_64[funct3];
-      opcodeName = "OP-IMM-64";
-    } else if(op_imm_32) {
-      const funct7 = getBits(this.#bin, [25, 7]); 
-      if (funct3 === '001') {
-        switch (funct7) {
-          case '000000':
-            this.#mne = 'slli';
-            break;
-            case '000010':
-            this.#mne = 'slli.uw';
-            break;
-        }
-        this.rd = rd;
-        this.rs1 = rs1;
-        this.imm = getBits(this.#bin, [20, 6]);
-        return;
+  const op_imm_32 = this.#opcode === OPCODE.OP_IMM_32;
+  const op_imm_64 = this.#opcode === OPCODE.OP_IMM_64;
+  if (op_imm_64) {
+    // RV128I double-word-sized instructions
+    this.#mne = ISA_OP_IMM_64[funct3];
+  } else if (op_imm_32) {
+    const funct7 = getBits(this.#bin, [25, 7]);
+    if (funct3 === '001') {
+      switch (funct7) {
+        case '000000':
+          this.#mne = 'slli';
+          break;
+        case '000010':
+          this.#mne = 'slli.uw';
+          break;
       }
-      // RV64I word-sized instructions
-      this.#mne = ISA_OP_IMM_32[funct3];
-      opcodeName = "OP-IMM-32";
-      if (typeof this.#mne !== 'string') { 
-        const shtyp = getBits(this.#bin, FIELDS.i_shtyp.pos);
-        this.#mne = this.#mne[shtyp];
+      this.rd = rd;
+      this.rs1 = rs1;
+      this.imm = getBits(this.#bin, [20, 6]);
+      return;
+    }
+    // RV64I word-sized instructions
+    this.#mne = ISA_OP_IMM_32[funct3];
+    if (typeof this.#mne !== 'string') {
+      const shtyp = getBits(this.#bin, FIELDS.i_shtyp.pos);
+      this.#mne = this.#mne[shtyp];
       if (this.#mne === undefined) {
-       this.#mne = 'unknown';
-       this.invalidInstruction = true;
+        this.#mne = 'unknown';
+        this.invalidInstruction = true;
       }
     }
   } else {
-      // All other OP-IMM instructions
-      this.#mne = ISA_OP_IMM[funct3];
-      opcodeName = "OP-IMM";
-    
-  if (this.#mne === undefined) { 
+    // All other OP-IMM instructions
+    this.#mne = ISA_OP_IMM[funct3];
+    opcodeName = "OP-IMM";
+    if (this.#mne === undefined) {
       throw `Detected ${opcodeName} instruction but invalid funct3 field`;
     }
   }
@@ -639,9 +641,10 @@ export class Decoder {
       // Binary fragments from MSB to LSB
       this.binFrags.push(f['imm'], f['rs1'], f['funct3'], f['rd'], f['opcode']);
     }
-
     // Assembly fragments in order of instruction
     this.asmFrags.push(f['opcode'], f['rd'], f['rs1'], f['imm']);
+
+
   }
 
   /**
