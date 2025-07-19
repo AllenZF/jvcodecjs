@@ -802,13 +802,13 @@ export const ISA_OP_IMM = {
 export const ISA_OP_IMM_32 = {
   [ISA_RV64I['addiw'].funct3]:  'addiw',
 
-  [ISA_RV64I['slliw'].funct3]:  'slliw',
   [ISA_RV64I['srliw'].funct3]: {
+    [ISA_RV64I['slliw'].shtyp]:  'slliw',
     [ISA_RV64I['srliw'].shtyp]: 'srliw',
     [ISA_RV64I['sraiw'].shtyp]: 'sraiw',
+    [ISA_B['slli.uw'].shtyp]:  'slli.uw',
   },
   //RV64B
- [ISA_B[ 'slli.uw' ].funct3]: 'slii.uw',
  [ISA_B[  'clzw'   ].funct3]:  'clzw',
  [ISA_B[  'ctzw'   ].funct3]:  'ctzw',
  [ISA_B[  'cpopw'  ].funct3]:  'cpopw',

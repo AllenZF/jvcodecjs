@@ -89,7 +89,7 @@ export class Decoder {
           this.#decodeOP_FP();
           break;
         case OPCODE.AMO:
-          this.#decodeOP();
+          this.#decodeAMO();
           break;
 
           // I-type
@@ -141,6 +141,7 @@ export class Decoder {
         case OPCODE.NMSUB:
           this.#decodeR4();
           break;
+
           // Invalid opcode
         default:
           throw "Invalid opcode: " + this.#opcode;
@@ -238,10 +239,6 @@ export class Decoder {
         default:
           throw `Internal error: Detected ${this.#mne} in quadrant ${quadrant} but could not match instruction format`;
       }
-    }
-
-    if (typeof this.#mne === 'undefined') {
-        throw "Decoder internal error";
     }
 
     // Set instruction's format and ISA
@@ -480,53 +477,52 @@ export class Decoder {
   #decodeOP_IMM() {
     // Get fields
     const fields = extractIFields(this.#bin);
-    const imm = fields['imm'],
-      rs1 = fields['rs1'],
-      funct3 = fields['funct3'],
-      rd = fields['rd'];
+    const {imm, rs1, funct3, rd } = fields;
 
     // Find instruction - check opcode for RV32I vs RV64I
   const op_imm_32 = this.#opcode === OPCODE.OP_IMM_32;
   const op_imm_64 = this.#opcode === OPCODE.OP_IMM_64;
   if (op_imm_64) {
     // RV128I double-word-sized instructions
-    this.#mne = ISA_OP_IMM_64[funct3];
+    this.#mne = ISA_OP_IMM_64[funct3] ?? 'unknown';
   } else if (op_imm_32) {
     const funct7 = getBits(this.#bin, [25, 7]);
-    if (funct3 === '001') {
-      switch (funct7) {
-        case '000000':
-          this.#mne = 'slli';
-          break;
-        case '000010':
-          this.#mne = 'slli.uw';
-          break;
+    const entry = ISA_OP_IMM_32[funct3];
+
+    if (typeof entry === 'string') {
+      this.#mne = entry;
+    } else if ( entry && typeof entry === 'object') {
+      this.#mne = entry[funct7] ?? 'unknown';
+      } else {
+        this.#mne = 'unknown';
       }
-      this.rd = rd;
-      this.rs1 = rs1;
-      this.imm = getBits(this.#bin, [20, 6]);
-      return;
+
+      if (this.#mne ==='unknown') {
+        this.invalidInstruction = true;
     }
+  } else {
     // RV64I word-sized instructions
     this.#mne = ISA_OP_IMM_32[funct3];
     if (typeof this.#mne !== 'string') {
       const shtyp = getBits(this.#bin, FIELDS.i_shtyp.pos);
-      this.#mne = this.#mne[shtyp];
+      this.#mne = this.#mne?.[shtyp];
       if (this.#mne === undefined) {
         this.#mne = 'unknown';
         this.invalidInstruction = true;
       }
     }
-  } else {
     // All other OP-IMM instructions
+    if (this.#mne === undefined || this.#mne === 'unknown') {
     this.#mne = ISA_OP_IMM[funct3];
-    opcodeName = "OP-IMM";
+    const opcodeName = "OP-IMM";
     if (this.#mne === undefined) {
       throw `Detected ${opcodeName} instruction but invalid funct3 field`;
     }
   }
+}
 
     // Shift instructions
+const shiftMnemonics = ['slli', 'slli.uw', 'srli', 'srai', 'srliw', 'sraiw'];
     let shift;
     if (typeof this.#mne !== 'string') {
       // Right shift instructions
@@ -534,7 +530,7 @@ export class Decoder {
       this.#mne = this.#mne[fields['shtyp']];
     } else {
       // Only other case of immediate shift
-      shift = (funct3 === ISA['slli'].funct3);
+      shift = shiftMnemonics.includes(this.#mne);
     }
 
     // Convert fields to string representations
