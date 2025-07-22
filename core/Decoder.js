@@ -484,37 +484,30 @@ export class Decoder {
   const op_imm_64 = this.#opcode === OPCODE.OP_IMM_64;
   if (op_imm_64) {
     // RV128I double-word-sized instructions
-    this.#mne = ISA_OP_IMM_64[funct3] ?? 'unknown';
+    this.#mne = ISA_OP_IMM_64[funct3];
   } else if (op_imm_32) {
-    const funct7 = getBits(this.#bin, [25, 7]);
     const entry = ISA_OP_IMM_32[funct3];
-
     if (typeof entry === 'string') {
       this.#mne = entry;
-    } else if ( entry && typeof entry === 'object') {
-      this.#mne = entry[funct7] ?? 'unknown';
-      } else {
-        this.#mne = 'unknown';
-      }
-
-      if (this.#mne ==='unknown') {
-        this.invalidInstruction = true;
-    }
-  } else {
+    } else if (entry && typeof entry === 'object') {
+      const funct7 = getBits(this.#bin, [25, 7]);
+      this.#mne = entry[funct7];
+    } 
+    } else {
+      
     // RV64I word-sized instructions
-    this.#mne = ISA_OP_IMM_32[funct3];
-    if (typeof this.#mne !== 'string') {
+    const entry = ISA_OP_IMM_32[funct3];
+    if (typeof entry === 'string') {
+      this.#mne = entry;
+    } else if (entry && typeof entry === 'object') {
       const shtyp = getBits(this.#bin, FIELDS.i_shtyp.pos);
-      this.#mne = this.#mne?.[shtyp];
-      if (this.#mne === undefined) {
-        this.#mne = 'unknown';
-        this.invalidInstruction = true;
-      }
+      this.#mne = entry[shtyp];
     }
+
     // All other OP-IMM instructions
     if (this.#mne === undefined || this.#mne === 'unknown') {
+      const opcodeName = "OP-IMM";
     this.#mne = ISA_OP_IMM[funct3];
-    const opcodeName = "OP-IMM";
     if (this.#mne === undefined) {
       throw `Detected ${opcodeName} instruction but invalid funct3 field`;
     }

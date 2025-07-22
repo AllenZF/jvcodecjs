@@ -311,7 +311,7 @@ export class Encoder {
     let imm = ''.padStart('0', FIELDS.i_imm_11_0.pos[1]);
 
     // Shift instruction
-    if (/^s(l(li(\.uw)?|ri|ra)i(w)?)$/.test(this.#mne)) {
+    if (/^s[lr][al]i/.test(this.#mne)) {
       // Determine shift-amount width based on opcode or config ISA
       //   For encoding, default to the widest shamt possible with the given parameters
       let shamtWidth;
