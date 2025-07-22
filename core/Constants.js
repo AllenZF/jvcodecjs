@@ -341,7 +341,6 @@ export const ISA_B = {
   'sh3add':     { isa: 'RV32B', fmt:  'R-type', funct7: '0010000', funct3: '110', opcode: OPCODE.OP       },
   'sh3add.uw':  { isa: 'RV64B', fmt:  'R-type', funct7: '0010000', funct3: '110', opcode: OPCODE.OP_32    },
   'slli.uw':    { isa: 'RV64B', fmt:  'I-type', funct7: '0000100', funct3: '001', opcode: OPCODE.OP_IMM_32},
-
 };
 
 // A instruction set

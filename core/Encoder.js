@@ -328,7 +328,9 @@ export class Encoder {
         throw 'Invalid shamt field (out of range): "' + immediate + '"';
       }
       const imm_11_7 = this.#mne === 'slli.uw' ? '0000100' : '0' + this.#inst.shtyp + '000';
-      const imm_6_0 = encImm(immediate, FIELDS.i_shamt_6_0.pos[1]);
+      const shamtBits = (this.#mne === 'slli.uw' && this.#config.isa === COPTS_ISA.RV64I) ? 6
+        : FIELDS.i_shamt_6_0.pos[1];
+      const imm_6_0 = encImm(immediate, shamtBits);
 
       imm = imm_11_7 + imm_6_0;
 

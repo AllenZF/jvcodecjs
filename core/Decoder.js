@@ -579,7 +579,9 @@ const shiftMnemonics = ['slli', 'slli.uw', 'srli', 'srai', 'srliw', 'sraiw'];
       } else if (shamt >= 64 && shamtWidth === 6) {
         throw `Invalid shamt field: ${shamt} (out of range for opcode or ISA config)`;
       }
-
+      if (this.#mne === 'slli.uw' && shamt_6 === '1') {
+        throw 'Illegal slli.uw : reserved bit 6 must be zero';
+      }
       // Create frags for shamt and shtyp
       if (shamtWidth === 7) {
         // Create frags for 7bit shamt with shtyp
@@ -608,7 +610,6 @@ const shiftMnemonics = ['slli', 'slli.uw', 'srli', 'srai', 'srliw', 'sraiw'];
         f['imm'] = new Frag(FRAG.IMM, shamt, shamt_4_0, FIELDS.i_shamt.name);
         f['shift'] = new Frag(FRAG.OPC, this.#mne, imm_11_5, FIELDS.i_shtyp_11_5.name);
       }
-
       // Validate upper bits of immediate field to ensure
       //   they match expected value for shift type
       if((shamtWidth === 5 && imm_11_5 !== imm.substring(0,7))
