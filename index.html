@@ -1,0 +1,224 @@
+<html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>rvcodec.js · RISC-V Instruction Encoder/Decoder</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-LN+7fdVzj6u52u30Kp6M/trliBMCMKTyK833zpbD+pXdCLuTusPj697FH4R/5mcr" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Inter&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Page properties -->
+    <meta name="author" content="LupLab @ UC Davis">
+    <meta name="description" content="RISC-V Instruction Encoder/Decoder">
+    <meta name="keywords" content="riscv, risc-v, instruction, decoder, encoder, converter">
+
+    <!-- Style -->
+    <link rel="stylesheet" href="./style.css">
+    <link rel="icon" type="image/png" href="./assets/favicon.png"><style>
+  body {
+    background: linear-gradient(to bottom right, #055160, #0dcaf0);
+    min-height: 100vh;
+    color: white;
+    font-family: 'Inter', sans-serif;
+  }
+
+  #sidebar,
+  #search-result-list {
+    display: none !important;
+    background: none !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+    
+  #workspace,
+  #search-modal-results,
+  #search-outer-container,
+  #search-container,
+  #results-outer-container,
+  #results-container-box,
+  #modal-container,
+  #parameter-container {
+  background-color: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(8px);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 1.5rem;
+}
+
+  button.result-button {
+  background-color: #0dcaf0;
+  border: none;
+  border-radius: 6px;
+  color: #fff;
+  padding: 0.4rem 0.8rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+button.result-button:hover {
+  background-color: #055160;
+}
+    input, select, button {
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: #0dcaf0;
+  box-shadow: 0 0 5px #0dcaf0;
+}
+
+  .bg-white, .bg-light, .form-control, .btn, .form-select {
+    color: #000 !important;
+  }
+
+    @media (max-width: 768px) {
+  #workspace {
+    flex-direction: column;
+  }
+  #sidebar {
+    display: none;
+  }
+}
+</style>
+
+
+    <!-- Analytics -->
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-HH77KGXNEB"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-HH77KGXNEB');
+        /* Cookieless experience */
+        gtag('consent', 'default', {
+            ad_storage: 'denied',
+            analytics_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            functionality_storage: 'denied',
+            personalization_storage: 'denied',
+            security_storage: 'denied'
+        });
+    </script>
+  </head>
+
+  <body>
+    <div id="title-container">
+        <div id="title-box">[ RISC-V Instruction Encoder/Decoder ]</div>
+    </div>  
+
+    <div id="workspace">
+        <div id="sidebar">
+            <div id="isa-sets-container" style="display: initial;">
+            <details><summary class="result-row-data">RV32I</summary><button class="asm-data asm-button">lui</button><button class="asm-data asm-button">auipc</button><button class="asm-data asm-button">jal</button><button class="asm-data asm-button">jalr</button><button class="asm-data asm-button">beq</button><button class="asm-data asm-button">bne</button><button class="asm-data asm-button">blt</button><button class="asm-data asm-button">bge</button><button class="asm-data asm-button">bltu</button><button class="asm-data asm-button">bgeu</button><button class="asm-data asm-button">lb</button><button class="asm-data asm-button">lh</button><button class="asm-data asm-button">lw</button><button class="asm-data asm-button">lbu</button><button class="asm-data asm-button">lhu</button><button class="asm-data asm-button">sb</button><button class="asm-data asm-button">sh</button><button class="asm-data asm-button">sw</button><button class="asm-data asm-button">addi</button><button class="asm-data asm-button">slti</button><button class="asm-data asm-button">sltiu</button><button class="asm-data asm-button">xori</button><button class="asm-data asm-button">ori</button><button class="asm-data asm-button">andi</button><button class="asm-data asm-button">slli</button><button class="asm-data asm-button">srli</button><button class="asm-data asm-button">srai</button><button class="asm-data asm-button">add</button><button class="asm-data asm-button">sub</button><button class="asm-data asm-button">sll</button><button class="asm-data asm-button">slt</button><button class="asm-data asm-button">sltu</button><button class="asm-data asm-button">xor</button><button class="asm-data asm-button">srl</button><button class="asm-data asm-button">sra</button><button class="asm-data asm-button">or</button><button class="asm-data asm-button">and</button><button class="asm-data asm-button">fence</button><button class="asm-data asm-button">ecall</button><button class="asm-data asm-button">ebreak</button></details><details><summary class="result-row-data">RV64I</summary><button class="asm-data asm-button">addiw</button><button class="asm-data asm-button">slliw</button><button class="asm-data asm-button">srliw</button><button class="asm-data asm-button">sraiw</button><button class="asm-data asm-button">addw</button><button class="asm-data asm-button">subw</button><button class="asm-data asm-button">sllw</button><button class="asm-data asm-button">srlw</button><button class="asm-data asm-button">sraw</button><button class="asm-data asm-button">ld</button><button class="asm-data asm-button">lwu</button><button class="asm-data asm-button">sd</button></details><details><summary class="result-row-data">RV128I</summary><button class="asm-data asm-button">addid</button><button class="asm-data asm-button">sllid</button><button class="asm-data asm-button">srlid</button><button class="asm-data asm-button">sraid</button><button class="asm-data asm-button">addd</button><button class="asm-data asm-button">subd</button><button class="asm-data asm-button">slld</button><button class="asm-data asm-button">srld</button><button class="asm-data asm-button">srad</button><button class="asm-data asm-button">lq</button><button class="asm-data asm-button">ldu</button><button class="asm-data asm-button">sq</button></details><details><summary class="result-row-data">Zifencei</summary><button class="asm-data asm-button">fence.i</button></details><details><summary class="result-row-data">Zicsr</summary><button class="asm-data asm-button">csrrw</button><button class="asm-data asm-button">csrrs</button><button class="asm-data asm-button">csrrc</button><button class="asm-data asm-button">csrrwi</button><button class="asm-data asm-button">csrrsi</button><button class="asm-data asm-button">csrrci</button></details><details><summary class="result-row-data">M</summary><button class="asm-data asm-button">mul</button><button class="asm-data asm-button">mulh</button><button class="asm-data asm-button">mulhsu</button><button class="asm-data asm-button">mulhu</button><button class="asm-data asm-button">div</button><button class="asm-data asm-button">divu</button><button class="asm-data asm-button">rem</button><button class="asm-data asm-button">remu</button><button class="asm-data asm-button">mulw</button><button class="asm-data asm-button">divw</button><button class="asm-data asm-button">divuw</button><button class="asm-data asm-button">remw</button><button class="asm-data asm-button">remuw</button><button class="asm-data asm-button">muld</button><button class="asm-data asm-button">divd</button><button class="asm-data asm-button">divud</button><button class="asm-data asm-button">remd</button><button class="asm-data asm-button">remud</button></details><details><summary class="result-row-data">A</summary><button class="asm-data asm-button">lr.w</button><button class="asm-data asm-button">sc.w</button><button class="asm-data asm-button">amoswap.w</button><button class="asm-data asm-button">amoadd.w</button><button class="asm-data asm-button">amoxor.w</button><button class="asm-data asm-button">amoand.w</button><button class="asm-data asm-button">amoor.w</button><button class="asm-data asm-button">amomin.w</button><button class="asm-data asm-button">amomax.w</button><button class="asm-data asm-button">amominu.w</button><button class="asm-data asm-button">amomaxu.w</button><button class="asm-data asm-button">lr.d</button><button class="asm-data asm-button">sc.d</button><button class="asm-data asm-button">amoswap.d</button><button class="asm-data asm-button">amoadd.d</button><button class="asm-data asm-button">amoxor.d</button><button class="asm-data asm-button">amoand.d</button><button class="asm-data asm-button">amoor.d</button><button class="asm-data asm-button">amomin.d</button><button class="asm-data asm-button">amomax.d</button><button class="asm-data asm-button">amominu.d</button><button class="asm-data asm-button">amomaxu.d</button><button class="asm-data asm-button">lr.q</button><button class="asm-data asm-button">sc.q</button><button class="asm-data asm-button">amoswap.q</button><button class="asm-data asm-button">amoadd.q</button><button class="asm-data asm-button">amoxor.q</button><button class="asm-data asm-button">amoand.q</button><button class="asm-data asm-button">amoor.q</button><button class="asm-data asm-button">amomin.q</button><button class="asm-data asm-button">amomax.q</button><button class="asm-data asm-button">amominu.q</button><button class="asm-data asm-button">amomaxu.q</button></details><details><summary class="result-row-data">F</summary><button class="asm-data asm-button">flw</button><button class="asm-data asm-button">fsw</button><button class="asm-data asm-button">fmadd.s</button><button class="asm-data asm-button">fmsub.s</button><button class="asm-data asm-button">fnmadd.s</button><button class="asm-data asm-button">fnmsub.s</button><button class="asm-data asm-button">fadd.s</button><button class="asm-data asm-button">fsub.s</button><button class="asm-data asm-button">fmul.s</button><button class="asm-data asm-button">fdiv.s</button><button class="asm-data asm-button">fsqrt.s</button><button class="asm-data asm-button">fsgnj.s</button><button class="asm-data asm-button">fsgnjn.s</button><button class="asm-data asm-button">fsgnjx.s</button><button class="asm-data asm-button">fmin.s</button><button class="asm-data asm-button">fmax.s</button><button class="asm-data asm-button">feq.s</button><button class="asm-data asm-button">flt.s</button><button class="asm-data asm-button">fle.s</button><button class="asm-data asm-button">fcvt.w.s</button><button class="asm-data asm-button">fcvt.wu.s</button><button class="asm-data asm-button">fcvt.s.w</button><button class="asm-data asm-button">fcvt.s.wu</button><button class="asm-data asm-button">fclass.s</button><button class="asm-data asm-button">fmv.x.w</button><button class="asm-data asm-button">fmv.w.x</button><button class="asm-data asm-button">fcvt.l.s</button><button class="asm-data asm-button">fcvt.lu.s</button><button class="asm-data asm-button">fcvt.s.l</button><button class="asm-data asm-button">fcvt.s.lu</button><button class="asm-data asm-button">fcvt.t.s</button><button class="asm-data asm-button">fcvt.tu.s</button><button class="asm-data asm-button">fcvt.s.t</button><button class="asm-data asm-button">fcvt.s.tu</button></details><details><summary class="result-row-data">D</summary><button class="asm-data asm-button">fld</button><button class="asm-data asm-button">fsd</button><button class="asm-data asm-button">fmadd.d</button><button class="asm-data asm-button">fmsub.d</button><button class="asm-data asm-button">fnmadd.d</button><button class="asm-data asm-button">fnmsub.d</button><button class="asm-data asm-button">fadd.d</button><button class="asm-data asm-button">fsub.d</button><button class="asm-data asm-button">fmul.d</button><button class="asm-data asm-button">fdiv.d</button><button class="asm-data asm-button">fsqrt.d</button><button class="asm-data asm-button">fsgnj.d</button><button class="asm-data asm-button">fsgnjn.d</button><button class="asm-data asm-button">fsgnjx.d</button><button class="asm-data asm-button">fmin.d</button><button class="asm-data asm-button">fmax.d</button><button class="asm-data asm-button">feq.d</button><button class="asm-data asm-button">flt.d</button><button class="asm-data asm-button">fle.d</button><button class="asm-data asm-button">fcvt.w.d</button><button class="asm-data asm-button">fcvt.wu.d</button><button class="asm-data asm-button">fcvt.d.w</button><button class="asm-data asm-button">fcvt.d.wu</button><button class="asm-data asm-button">fcvt.s.d</button><button class="asm-data asm-button">fcvt.d.s</button><button class="asm-data asm-button">fclass.d</button><button class="asm-data asm-button">fmv.x.d</button><button class="asm-data asm-button">fmv.d.x</button><button class="asm-data asm-button">fcvt.l.d</button><button class="asm-data asm-button">fcvt.lu.d</button><button class="asm-data asm-button">fcvt.d.l</button><button class="asm-data asm-button">fcvt.d.lu</button><button class="asm-data asm-button">fcvt.t.d</button><button class="asm-data asm-button">fcvt.tu.d</button><button class="asm-data asm-button">fcvt.d.t</button><button class="asm-data asm-button">fcvt.d.tu</button></details><details><summary class="result-row-data">Q</summary><button class="asm-data asm-button">flq</button><button class="asm-data asm-button">fsq</button><button class="asm-data asm-button">fmadd.q</button><button class="asm-data asm-button">fmsub.q</button><button class="asm-data asm-button">fnmadd.q</button><button class="asm-data asm-button">fnmsub.q</button><button class="asm-data asm-button">fadd.q</button><button class="asm-data asm-button">fsub.q</button><button class="asm-data asm-button">fmul.q</button><button class="asm-data asm-button">fdiv.q</button><button class="asm-data asm-button">fsqrt.q</button><button class="asm-data asm-button">fsgnj.q</button><button class="asm-data asm-button">fsgnjn.q</button><button class="asm-data asm-button">fsgnjx.q</button><button class="asm-data asm-button">fmin.q</button><button class="asm-data asm-button">fmax.q</button><button class="asm-data asm-button">feq.q</button><button class="asm-data asm-button">flt.q</button><button class="asm-data asm-button">fle.q</button><button class="asm-data asm-button">fcvt.w.q</button><button class="asm-data asm-button">fcvt.wu.q</button><button class="asm-data asm-button">fcvt.q.w</button><button class="asm-data asm-button">fcvt.q.wu</button><button class="asm-data asm-button">fcvt.s.q</button><button class="asm-data asm-button">fcvt.q.s</button><button class="asm-data asm-button">fcvt.d.q</button><button class="asm-data asm-button">fcvt.q.d</button><button class="asm-data asm-button">fclass.q</button><button class="asm-data asm-button">fcvt.l.q</button><button class="asm-data asm-button">fcvt.lu.q</button><button class="asm-data asm-button">fcvt.q.l</button><button class="asm-data asm-button">fcvt.q.lu</button><button class="asm-data asm-button">fmv.x.q</button><button class="asm-data asm-button">fmv.q.x</button><button class="asm-data asm-button">fcvt.t.q</button><button class="asm-data asm-button">fcvt.tu.q</button><button class="asm-data asm-button">fcvt.q.t</button><button class="asm-data asm-button">fcvt.q.tu</button></details><details><summary class="result-row-data">C</summary><button class="asm-data asm-button">c.lwsp</button><button class="asm-data asm-button">c.ldsp</button><button class="asm-data asm-button">c.lqsp</button><button class="asm-data asm-button">c.flwsp</button><button class="asm-data asm-button">c.fldsp</button><button class="asm-data asm-button">c.swsp</button><button class="asm-data asm-button">c.sdsp</button><button class="asm-data asm-button">c.sqsp</button><button class="asm-data asm-button">c.fswsp</button><button class="asm-data asm-button">c.fsdsp</button><button class="asm-data asm-button">c.lw</button><button class="asm-data asm-button">c.ld</button><button class="asm-data asm-button">c.lq</button><button class="asm-data asm-button">c.flw</button><button class="asm-data asm-button">c.fld</button><button class="asm-data asm-button">c.sw</button><button class="asm-data asm-button">c.sd</button><button class="asm-data asm-button">c.sq</button><button class="asm-data asm-button">c.fsw</button><button class="asm-data asm-button">c.fsd</button><button class="asm-data asm-button">c.j</button><button class="asm-data asm-button">c.jal</button><button class="asm-data asm-button">c.jr</button><button class="asm-data asm-button">c.jalr</button><button class="asm-data asm-button">c.beqz</button><button class="asm-data asm-button">c.bnez</button><button class="asm-data asm-button">c.li</button><button class="asm-data asm-button">c.lui</button><button class="asm-data asm-button">c.addi</button><button class="asm-data asm-button">c.addiw</button><button class="asm-data asm-button">c.addi16sp</button><button class="asm-data asm-button">c.slli</button><button class="asm-data asm-button">c.slli64</button><button class="asm-data asm-button">c.addi4spn</button><button class="asm-data asm-button">c.srli</button><button class="asm-data asm-button">c.srli64</button><button class="asm-data asm-button">c.srai</button><button class="asm-data asm-button">c.srai64</button><button class="asm-data asm-button">c.andi</button><button class="asm-data asm-button">c.mv</button><button class="asm-data asm-button">c.add</button><button class="asm-data asm-button">c.and</button><button class="asm-data asm-button">c.or</button><button class="asm-data asm-button">c.xor</button><button class="asm-data asm-button">c.sub</button><button class="asm-data asm-button">c.subw</button><button class="asm-data asm-button">c.addw</button><button class="asm-data asm-button">c.nop</button><button class="asm-data asm-button">c.ebreak</button></details><details><summary class="result-row-data">B</summary><button class="asm-data asm-button">add.uw</button><button class="asm-data asm-button">sh1add</button><button class="asm-data asm-button">sh1add.uw</button><button class="asm-data asm-button">sh2add</button><button class="asm-data asm-button">sh2add.uw</button><button class="asm-data asm-button">sh3add</button><button class="asm-data asm-button">sh3add.uw</button><button class="asm-data asm-button">slli.uw</button></details><details><summary class="result-row-data">Priv</summary><button class="asm-data asm-button">sret</button><button class="asm-data asm-button">mret</button><button class="asm-data asm-button">wfi</button></details></div>
+        </div>
+
+        <div id="search-modal-results">
+            <div id="search-outer-container">
+                <div id="search-container">
+                    <span class="offset-label">[ Instruction ]</span>
+                    <div id="search-input-wrapper">
+                        <input id="search-placeholder">
+                        <input type="text" name="input" id="search-input" autofocus="" autocomplete="off">
+                    </div>
+                    <button id="parameter-button"></button>
+                    <div id="search-result-list" hidden=""><span class="selected">add rd, rs1, rs2</span><span>add.uw rd, rs1, rs2</span><span>addd rd, rs1, rs2</span><span>addi rd, rs1, imm</span><span>addid rd, rs1, imm</span></div>
+                </div>
+            </div>
+
+            <!-- Parameter container -->
+            <div id="modal-container" style="display: none;">
+                <div id="parameter-container">
+                    <span id="close">✔</span>
+                    <div class="parameter-row">
+                        <label class="switch">
+                            <input type="checkbox" id="abi">
+                            <span class="slider round"></span>
+                        </label>
+                        <label class="parameter-label" for="abi">ABI</label>
+                    </div>
+                    <div class="parameter-row">
+                        <select id="isa" name="isa">
+                        <option value="AUTO">AUTO</option><option value="RV32I">RV32I</option><option value="RV64I">RV64I</option><option value="RV128I">RV128I</option></select>
+                        <label class="parameter-label" for="isa">ISA</label>
+                    </div>
+                </div>
+            </div>
+
+            <div id="results-outer-container">
+                <div id="results-container-box" style="display: none;">
+                    <span id="results-label" class="offset-label">[ Conversion ]</span>
+                    <div id="results-inner-container">
+                        <div class="results-container-spacing"></div>
+                        <div class="rows-container" id="valid-result">
+
+                            <div class="result-row result-row-title">Assembly = </div>
+                            <div class="result-row result-row-data">
+                                <div id="asm-data"></div>
+                                <button id="asm-copy" class="result-button copy-button">
+                                    <span class="button-tooltip copy-tooltip">Copy</span>
+                                </button>
+                                <span></span>
+                                <button id="asm-populate" class="result-button populate-button">
+                                    <span class="button-tooltip populate-tooltip">Use as Input</span>
+                                </button>
+                            </div>
+
+                            <div class="result-row result-row-title">Binary = </div>
+                            <div class="result-row result-row-data">
+                                <div id="binary-data">
+                                </div>
+                                <button id="binary-copy" class="result-button copy-button">
+                                    <span class="button-tooltip copy-tooltip">Copy</span>
+                                </button>
+                                <span></span>
+                                <button id="binary-populate" class="result-button populate-button">
+                                    <span class="button-tooltip populate-tooltip">Use as Input</span>
+                                </button>
+                            </div>
+
+                            <div class="result-row result-row-title">Hexadecimal = </div>
+                            <div class="result-row result-row-data">
+                                <div id="hex-data"></div>
+                                <button id="hex-copy" class="result-button copy-button">
+                                    <span class="button-tooltip copy-tooltip">Copy</span>
+                                </button>
+                                <span></span>
+                                <button id="hex-populate" class="result-button populate-button">
+                                    <span class="button-tooltip populate-tooltip">Use as Input</span>
+                                </button>
+                            </div>
+
+
+                            <div class="result-row result-row-title">Format = </div>
+                            <div class="result-row result-row-data" id="fmt-data"></div>
+
+                            <div class="result-row result-row-title">Instruction set = </div>
+                            <div class="result-row result-row-data" id="isa-data"></div>
+
+                            <div class="result-row result-row-title">Manual = </div>
+                            <div class="result-row result-row-data" id="isa-url"></div>
+                        </div>
+
+                        <div class="rows-container" id="error-container"></div>
+                        <div class="results-container-spacing"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="copyright-container">
+        <div id="copyright-box">Copyright © 2021-2023 <a href="https://luplab.cs.ucdavis.edu/">LupLab</a> @ University of California, Davis<br>This website and its components are licensed under the <a href="https://www.gnu.org/licenses/agpl-3.0.en.html">GNU AGPLv3</a> License</div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+
+
+
+<script type="module" src="main.js"></script>
+
+  
+
+
+</body></html>
