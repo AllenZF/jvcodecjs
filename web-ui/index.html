@@ -9,20 +9,9 @@
     <meta name="description" content="RISC-V Instruction Encoder/Decoder">
     <meta name="keywords" content="riscv, risc-v, instruction, decoder, encoder, converter">
 
-    <!-- Style -->
-    <link rel="stylesheet" href="./style.css">
-    <link rel="icon" type="image/png" href="./assets/favicon.png">
-
-    <style>
-    #sidebar {
-      display: none !important;
-    }
-
-    #completion-container {
-      display: none !important;
-    }
-  </style>
-
+    <!-- Favicon -->
+<link rel="icon" type="image/png" href="./assets/favicon.png" />
+    
     <!-- Analytics -->
     <script async="" src="https://www.googletagmanager.com/gtag/js?id=G-HH77KGXNEB"></script>
     <script>
@@ -43,22 +32,23 @@
     </script>
   </head>
 
-  <body class="bg-info text-white fw-bold">
+  <body class="bg-info text-white">
     <header class="text-center py-4">
         <h1 class="h3 m-0">[ RISC-V Instruction Encoder/Decoder ]</h1>
     </header>  
 
-    <div id="workspace" class="bg-transparent text-white container py-4">
-        <div id="sidebar" class="colapse show">
-            <div id="isa-sets-container">  <div class="accordion" id="isaAccordion"><div class="accordion-item bg-dark text-white">
+    <main class="container py-4">
+        <div class="accordion" id="isaAccordion">
+            <div class="accordion-item bg-dark text-white">
           <h2 class="accordion-header" id="headingRV32I">
             <button class="accordion-button collapsed bg-secondary text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapseRV32I" aria-expanded="false" aria-controls="collapseRV32I">
                 RV32I
             </button>
           </h2>
           <div id="collapseRV32I" class="accordion-collapse collapse" aria-labelledby="headingRV32I" data-bs-parent="#isaAccordion">
-            <div class="accordion-body" style="display: initial;">
+            <div class="accordion-body"><div class="d-flex flex-wrap">
             <button class="btn btn-primary btn-sm m-1">lui</button><button class="btn btn-primary btn-sm m-1">auipc</button><button class="btn btn-primary btn-sm m-1">jal</button><button class="btn btn-primary btn-sm m-1">jalr</button><button class="btn btn-primary btn-sm m-1">beq</button><button class="btn btn-primary btn-sm m-1">bne</button><button class="btn btn-primary btn-sm m-1">blt</button><button class="btn btn-primary btn-sm m-1">bge</button><button class="btn btn-primary btn-sm m-1">bltu</button><button class="btn btn-primary btn-sm m-1">bgeu</button><button class="btn btn-primary btn-sm m-1">lb</button><button class="btn btn-primary btn-sm m-1">lh</button><button class="btn btn-primary btn-sm m-1">lw</button><button class="btn btn-primary btn-sm m-1">lbu</button><button class="btn btn-primary btn-sm m-1">lhu</button><button class="btn btn-primary btn-sm m-1">sb</button><button class="btn btn-primary btn-sm m-1">sh</button><button class="btn btn-primary btn-sm m-1">sw</button><button class="btn btn-primary btn-sm m-1">addi</button><button class="btn btn-primary btn-sm m-1">slti</button><button class="btn btn-primary btn-sm m-1">sltiu</button><button class="btn btn-primary btn-sm m-1">xori</button><button class="btn btn-primary btn-sm m-1">ori</button><button class="btn btn-primary btn-sm m-1">andi</button><button class="btn btn-primary btn-sm m-1">slli</button><button class="btn btn-primary btn-sm m-1">srli</button><button class="btn btn-primary btn-sm m-1">srai</button><button class="btn btn-primary btn-sm m-1">add</button><button class="btn btn-primary btn-sm m-1">sub</button><button class="btn btn-primary btn-sm m-1">sll</button><button class="btn btn-primary btn-sm m-1">slt</button><button class="btn btn-primary btn-sm m-1">sltu</button><button class="btn btn-primary btn-sm m-1">xor</button><button class="btn btn-primary btn-sm m-1">srl</button><button class="btn btn-primary btn-sm m-1">sra</button><button class="btn btn-primary btn-sm m-1">or</button><button class="btn btn-primary btn-sm m-1">and</button><button class="btn btn-primary btn-sm m-1">fence</button><button class="btn btn-primary btn-sm m-1">ecall</button><button class="btn btn-primary btn-sm m-1">ebreak</button> </div>
+         </div>
   </div>
 </div> <div class="accordion-item bg-dark text-white"><h2 class="accordion-header" id="headingRV64I"> 
     <button class="accordion-button collapsed bg-secondary text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapseRV64I" aria-expanded="false" aria-controls="collapseRV64I">
@@ -66,8 +56,10 @@
     </button>
   </h2>
   <div id="collapseRV64I" class="accordion-collapse collapse" aria-labelledby="headingRV64I" data-bs-parent="#isaAccordion">
-    <div class="accordion-body">
-         <button class="btn btn-primary btn-sm m-1"></button>addiw</button><button class="btn btn-primary btn-sm m-1"">slliw</button><button class="btn btn-primary btn-sm m-1"">srliw</button><button class="btn btn-primary btn-sm m-1">sraiw</button><button class="btn btn-primary btn-sm m-1"">addw</button><button class="btn btn-primary btn-sm m-1"">subw</button><button class="btn btn-primary btn-sm m-1"">sllw</button><button class="btn btn-primary btn-sm m-1">srlw</button><button class="btn btn-primary btn-sm m-1"">sraw</button><button class="btn btn-primary btn-sm m-1">ld</button><button class="btn btn-primary btn-sm m-1">lwu</button><button class="btn btn-primary btn-sm m-1">sd</button></div>
+    <div class="accordion-body"><div class="d-flex flex-wrap"></div>
+         <button class="btn btn-primary btn-sm m-1">addiw</button><button class="btn btn-primary btn-sm m-1">slliw</button><button class="btn btn-primary btn-sm m-1">srliw</button><button class="btn btn-primary btn-sm m-1">sraiw</button><button class="btn btn-primary btn-sm m-1">addw</button><button class="btn btn-primary btn-sm m-1">subw</button><button class="btn btn-primary btn-sm m-1">sllw</button><button class="btn btn-primary btn-sm m-1">srlw</button><button class="btn btn-primary btn-sm m-1">sraw</button><button class="btn btn-primary btn-sm m-1">ld</button><button class="btn btn-primary btn-sm m-1">lwu</button><button class="btn btn-primary btn-sm m-1">sd</button>
+        </div>
+     </div>
   </div>
 </div>
         <div class="accordion-item bg-dark text-white"><h2 class="accordion-header" id="headingRV128I">
@@ -100,8 +92,11 @@
     </button>
   </h2>
   <div id="collapseZicsr" class="accordion-collapse collapse" aria-labelledby="headingZicsr" data-bs-parent="#isaAccordion">
-    <div class="accordion-body"><button class="btn btn-primary btn-sm m-1">csrrw</button><button class="btn btn-primary btn-sm m-1">csrrs</button><button class="btn btn-primary btn-sm m-1">csrrc</button><button class="btn btn-primary btn-sm m-1">csrrwi</button><button class="btn btn-primary btn-sm m-1">csrrsi</button><button class="asm-data asm-button">csrrci</button></div>
+    <div class="accordion-body"><div class="d-flex flex-wrap">
+        <button class="btn btn-primary btn-sm m-1">csrrw</button><button class="btn btn-primary btn-sm m-1">csrrs</button><button class="btn btn-primary btn-sm m-1">csrrc</button><button class="btn btn-primary btn-sm m-1">csrrwi</button><button class="btn btn-primary btn-sm m-1">csrrsi</button><button class="btn btn-primary btn-sm m-1">csrrci</button>
     </div>
+ </div>
+</div>
 <div class="accordion-item bg-dark text-white">
   <h2 class="accordion-header" id="headingM">
     <button class="accordion-button collapsed bg-secondary text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapseM" aria-expanded="false" aria-controls="collapseM">
@@ -110,11 +105,14 @@
   </h2>
   <div id="collapseM" class="accordion-collapse collapse" aria-labelledby="headingM" data-bs-parent="#isaAccordion">
     <div class="accordion-body">
-    <button class="btn btn-primary btn-sm m-1">mul</button><button class="btn btn-primary btn-sm m-1">mulh</button><button class="btn btn-primary btn-sm m-1">mulhsu</button><button class="btn btn-primary btn-sm m-1">mulhu</button><button class="btn btn-primary btn-sm m-1">div</button><button class="btn btn-primary btn-sm m-1">divu</button><button class="btn btn-primary btn-sm m-1">rem</button><button class="btn btn-primary btn-sm m-1">remu</button></div>
+    <button class="btn btn-primary btn-sm m-1">mul</button><button class="btn btn-primary btn-sm m-1">mulh</button><button class="btn btn-primary btn-sm m-1">mulhsu</button><button class="btn btn-primary btn-sm m-1">mulhu</button><button class="btn btn-primary btn-sm m-1">div</button><button class="btn btn-primary btn-sm m-1">divu</button><button class="btn btn-primary btn-sm m-1">rem</button><button class="btn btn-primary btn-sm m-1">remu</button>
+    </div>
+ </div>
 </div>
   <div id="collapseM" class="accordion-collapse collapse" aria-labelledby="headingM" data-bs-parent="#isaAccordion">
-    <div class="accordion-body">
+    <div class="accordion-body"><div class="d-flex flex-wrap">
     <button class="btn btn-primary btn-sm m-1">mul</button><button class="btn btn-primary btn-sm m-1">mulh</button><button class="btn btn-primary btn-sm m-1">mulhsu</button><button class="btn btn-primary btn-sm m-1">mulhu</button><button class="btn btn-primary btn-sm m-1">div</button><button class="btn btn-primary btn-sm m-1">divu</button><button class="btn btn-primary btn-sm m-1">rem</button><button class="btn btn-primary btn-sm m-1">remu</button><button class="btn btn-primary btn-sm m-1">mulw</button><button class="btn btn-primary btn-sm m-1">divw</button><button class="btn btn-primary btn-sm m-1">divuw</button><button class="btn btn-primary btn-sm m-1">remw</button><button class="btn btn-primary btn-sm m-1">remuw</button><button class="btn btn-primary btn-sm m-1">muld</button><button class="btn btn-primary btn-sm m-1">divd</button><button class="btn btn-primary btn-sm m-1">divud</button><button class="btn btn-primary btn-sm m-1">remd</button><button class="btn btn-primary btn-sm m-1">remud</button></div> 
+    </div>
     </div>
     <div class="accordion-item bg-dark text-white">
   <h2 class="accordion-header" id="headingA">
@@ -123,157 +121,281 @@
     </button>
   </h2>
   <div id="collapseA" class="accordion-collapse collapse" aria-labelledby="headingA" data-bs-parent="#isaAccordion">
-    <div class="accordion-body">
-<button class="btn btn-primary btn-sm m-1">lr.w</button><button class="btn btn-primary btn-sm m-1">sc.w</button><button class="btn btn-primary btn-sm m-1">amoswap.w</button><button class="btn btn-primary btn-sm m-1">amoadd.w</button><button class="btn btn-primary btn-sm m-1">amoxor.w</button><button class="btn btn-primary btn-sm m-1">amoand.w</button><button class="btn btn-primary btn-sm m-1">amoor.w</button><button class="btn btn-primary btn-sm m-1">amomin.w</button><button class="btn btn-primary btn-sm m-1">amomax.w</button><button class="btn btn-primary btn-sm m-1">amominu.w</button><button class="btn btn-primary btn-sm m-1">amomaxu.w</button><button class="btn btn-primary btn-sm m-1">lr.d</button><button class="btn btn-primary btn-sm m-1">sc.d</button><button class="btn btn-primary btn-sm m-1">amoswap.d</button><button class="btn btn-primary btn-sm m-1">amoadd.d</button><button class="btn btn-primary btn-sm m-1">amoxor.d</button><button class="btn btn-primary btn-sm m-1">amoand.d</button><button class="btn btn-primary btn-sm m-1">amoor.d</button><button class="btn btn-primary btn-sm m-1">amomin.d</button><button class="btn btn-primary btn-sm m-1">amomax.d</button><button class="btn btn-primary btn-sm m-1">amominu.d</button><button class="btn btn-primary btn-sm m-1">amomaxu.d</button><button class="btn btn-primary btn-sm m-1">amominu.d</button><button class="btn btn-primary btn-sm m-1">amomaxu.d</button><button class="btn btn-primary btn-sm m-1">lr.q</button><button class="btn btn-primary btn-sm m-1">sc.q</button><button class="btn btn-primary btn-sm m-1">amoswap.q</button><button class="btn btn-primary btn-sm m-1">amoadd.q</button><button class="btn btn-primary btn-sm m-1">lr.q</button><button class="btn btn-primary btn-sm m-1">sc.q</button><button class="btn btn-primary btn-sm m-1">amoswap.q</button><button class="btn btn-primary btn-sm m-1">amoadd.q</button><button class="btn btn-primary btn-sm m-1">amoxor.q</button><button class="btn btn-primary btn-sm m-1">amoand.q</button><button class="btn btn-primary btn-sm m-1">amoor.q</button><button class="btn btn-primary btn-sm m-1">amomin.q</button><button class="btn btn-primary btn-sm m-1">amomax.q</button><button class="btn btn-primary btn-sm m-1">amominu.q</button><button class="btn btn-primary btn-sm m-1">amomaxu.q</button></div>
+    <div class="accordion-body"><div class="d-flex flex-wrap"> 
+<button class="btn btn-primary btn-sm m-1">lr.w</button><button class="btn btn-primary btn-sm m-1">sc.w</button><button class="btn btn-primary btn-sm m-1">amoswap.w</button><button class="btn btn-primary btn-sm m-1">amoadd.w</button><button class="btn btn-primary btn-sm m-1">amoxor.w</button><button class="btn btn-primary btn-sm m-1">amoand.w</button><button class="btn btn-primary btn-sm m-1">amoor.w</button><button class="btn btn-primary btn-sm m-1">amomin.w</button><button class="btn btn-primary btn-sm m-1">amomax.w</button><button class="btn btn-primary btn-sm m-1">amominu.w</button><button class="btn btn-primary btn-sm m-1">amomaxu.w</button><button class="btn btn-primary btn-sm m-1">lr.d</button><button class="btn btn-primary btn-sm m-1">sc.d</button><button class="btn btn-primary btn-sm m-1">amoswap.d</button><button class="btn btn-primary btn-sm m-1">amoadd.d</button><button class="btn btn-primary btn-sm m-1">amoxor.d</button><button class="btn btn-primary btn-sm m-1">amoand.d</button><button class="btn btn-primary btn-sm m-1">amoor.d</button><button class="btn btn-primary btn-sm m-1">amomin.d</button><button class="btn btn-primary btn-sm m-1">amomax.d</button><button class="btn btn-primary btn-sm m-1">amominu.d</button><button class="btn btn-primary btn-sm m-1">amomaxu.d</button><button class="btn btn-primary btn-sm m-1">lr.q</button><button class="btn btn-primary btn-sm m-1">sc.q</button><button class="btn btn-primary btn-sm m-1">amoswap.q</button><button class="btn btn-primary btn-sm m-1">amoadd.q</button><button class="btn btn-primary btn-sm m-1">amoxor.q</button><button class="btn btn-primary btn-sm m-1">amoand.q</button><button class="btn btn-primary btn-sm m-1">amoor.q</button><button class="btn btn-primary btn-sm m-1">amomin.q</button><button class="btn btn-primary btn-sm m-1">amomax.q</button><button class="btn btn-primary btn-sm m-1">amominu.q</button><button class="btn btn-primary btn-sm m-1">amomaxu.q</button></div>
   </div>
 </div>
-</details><details><summary class="result-row-data">F</summary><button class="asm-data asm-button">flw</button><button class="asm-data asm-button">fsw</button><button class="asm-data asm-button">fmadd.s</button><button class="asm-data asm-button">fmsub.s</button><button class="asm-data asm-button">fnmadd.s</button><button class="asm-data asm-button">fnmsub.s</button><button class="asm-data asm-button">fadd.s</button><button class="asm-data asm-button">fsub.s</button><button class="asm-data asm-button">fmul.s</button><button class="asm-data asm-button">fdiv.s</button><button class="asm-data asm-button">fsqrt.s</button><button class="asm-data asm-button">fsgnj.s</button><button class="asm-data asm-button">fsgnjn.s</button><button class="asm-data asm-button">fsgnjx.s</button><button class="asm-data asm-button">fmin.s</button><button class="asm-data asm-button">fmax.s</button><button class="asm-data asm-button">feq.s</button><button class="asm-data asm-button">flt.s</button><button class="asm-data asm-button">fle.s</button><button class="asm-data asm-button">fcvt.w.s</button><button class="asm-data asm-button">fcvt.wu.s</button><button class="asm-data asm-button">fcvt.s.w</button><button class="asm-data asm-button">fcvt.s.wu</button><button class="asm-data asm-button">fclass.s</button><button class="asm-data asm-button">fmv.x.w</button><button class="asm-data asm-button">fmv.w.x</button><button class="asm-data asm-button">fcvt.l.s</button><button class="asm-data asm-button">fcvt.lu.s</button><button class="asm-data asm-button">fcvt.s.l</button><button class="asm-data asm-button">fcvt.s.lu</button><button class="asm-data asm-button">fcvt.t.s</button><button class="asm-data asm-button">fcvt.tu.s</button><button class="asm-data asm-button">fcvt.s.t</button><button class="asm-data asm-button">fcvt.s.tu</button></details><details><summary class="result-row-data">D</summary><button class="asm-data asm-button">fld</button><button class="asm-data asm-button">fsd</button><button class="asm-data asm-button">fmadd.d</button><button class="asm-data asm-button">fmsub.d</button><button class="asm-data asm-button">fnmadd.d</button><button class="asm-data asm-button">fnmsub.d</button><button class="asm-data asm-button">fadd.d</button><button class="asm-data asm-button">fsub.d</button><button class="asm-data asm-button">fmul.d</button><button class="asm-data asm-button">fdiv.d</button><button class="asm-data asm-button">fsqrt.d</button><button class="asm-data asm-button">fsgnj.d</button><button class="asm-data asm-button">fsgnjn.d</button><button class="asm-data asm-button">fsgnjx.d</button><button class="asm-data asm-button">fmin.d</button><button class="asm-data asm-button">fmax.d</button><button class="asm-data asm-button">feq.d</button><button class="asm-data asm-button">flt.d</button><button class="asm-data asm-button">fle.d</button><button class="asm-data asm-button">fcvt.w.d</button><button class="asm-data asm-button">fcvt.wu.d</button><button class="asm-data asm-button">fcvt.d.w</button><button class="asm-data asm-button">fcvt.d.wu</button><button class="asm-data asm-button">fcvt.s.d</button><button class="asm-data asm-button">fcvt.d.s</button><button class="asm-data asm-button">fclass.d</button><button class="asm-data asm-button">fmv.x.d</button><button class="asm-data asm-button">fmv.d.x</button><button class="asm-data asm-button">fcvt.l.d</button><button class="asm-data asm-button">fcvt.lu.d</button><button class="asm-data asm-button">fcvt.d.l</button><button class="asm-data asm-button">fcvt.d.lu</button><button class="asm-data asm-button">fcvt.t.d</button><button class="asm-data asm-button">fcvt.tu.d</button><button class="asm-data asm-button">fcvt.d.t</button><button class="asm-data asm-button">fcvt.d.tu</button></details><details><summary class="result-row-data">Q</summary><button class="asm-data asm-button">flq</button><button class="asm-data asm-button">fsq</button><button class="asm-data asm-button">fmadd.q</button><button class="asm-data asm-button">fmsub.q</button><button class="asm-data asm-button">fnmadd.q</button><button class="asm-data asm-button">fnmsub.q</button><button class="asm-data asm-button">fadd.q</button><button class="asm-data asm-button">fsub.q</button><button class="asm-data asm-button">fmul.q</button><button class="asm-data asm-button">fdiv.q</button><button class="asm-data asm-button">fsqrt.q</button><button class="asm-data asm-button">fsgnj.q</button><button class="asm-data asm-button">fsgnjn.q</button><button class="asm-data asm-button">fsgnjx.q</button><button class="asm-data asm-button">fmin.q</button><button class="asm-data asm-button">fmax.q</button><button class="asm-data asm-button">feq.q</button><button class="asm-data asm-button">flt.q</button><button class="asm-data asm-button">fle.q</button><button class="asm-data asm-button">fcvt.w.q</button><button class="asm-data asm-button">fcvt.wu.q</button><button class="asm-data asm-button">fcvt.q.w</button><button class="asm-data asm-button">fcvt.q.wu</button><button class="asm-data asm-button">fcvt.s.q</button><button class="asm-data asm-button">fcvt.q.s</button><button class="asm-data asm-button">fcvt.d.q</button><button class="asm-data asm-button">fcvt.q.d</button><button class="asm-data asm-button">fclass.q</button><button class="asm-data asm-button">fcvt.l.q</button><button class="asm-data asm-button">fcvt.lu.q</button><button class="asm-data asm-button">fcvt.q.l</button><button class="asm-data asm-button">fcvt.q.lu</button><button class="asm-data asm-button">fmv.x.q</button><button class="asm-data asm-button">fmv.q.x</button><button class="asm-data asm-button">fcvt.t.q</button><button class="asm-data asm-button">fcvt.tu.q</button><button class="asm-data asm-button">fcvt.q.t</button><button class="asm-data asm-button">fcvt.q.tu</button></details><details><summary class="result-row-data">C</summary><button class="asm-data asm-button">c.lwsp</button><button class="asm-data asm-button">c.ldsp</button><button class="asm-data asm-button">c.lqsp</button><button class="asm-data asm-button">c.flwsp</button><button class="asm-data asm-button">c.fldsp</button><button class="asm-data asm-button">c.swsp</button><button class="asm-data asm-button">c.sdsp</button><button class="asm-data asm-button">c.sqsp</button><button class="asm-data asm-button">c.fswsp</button><button class="asm-data asm-button">c.fsdsp</button><button class="asm-data asm-button">c.lw</button><button class="asm-data asm-button">c.ld</button><button class="asm-data asm-button">c.lq</button><button class="asm-data asm-button">c.flw</button><button class="asm-data asm-button">c.fld</button><button class="asm-data asm-button">c.sw</button><button class="asm-data asm-button">c.sd</button><button class="asm-data asm-button">c.sq</button><button class="asm-data asm-button">c.fsw</button><button class="asm-data asm-button">c.fsd</button><button class="asm-data asm-button">c.j</button><button class="asm-data asm-button">c.jal</button><button class="asm-data asm-button">c.jr</button><button class="asm-data asm-button">c.jalr</button><button class="asm-data asm-button">c.beqz</button><button class="asm-data asm-button">c.bnez</button><button class="asm-data asm-button">c.li</button><button class="asm-data asm-button">c.lui</button><button class="asm-data asm-button">c.addi</button><button class="asm-data asm-button">c.addiw</button><button class="asm-data asm-button">c.addi16sp</button><button class="asm-data asm-button">c.slli</button><button class="asm-data asm-button">c.slli64</button><button class="asm-data asm-button">c.addi4spn</button><button class="asm-data asm-button">c.srli</button><button class="asm-data asm-button">c.srli64</button><button class="asm-data asm-button">c.srai</button><button class="asm-data asm-button">c.srai64</button><button class="asm-data asm-button">c.andi</button><button class="asm-data asm-button">c.mv</button><button class="asm-data asm-button">c.add</button><button class="asm-data asm-button">c.and</button><button class="asm-data asm-button">c.or</button><button class="asm-data asm-button">c.xor</button><button class="asm-data asm-button">c.sub</button><button class="asm-data asm-button">c.subw</button><button class="asm-data asm-button">c.addw</button><button class="asm-data asm-button">c.nop</button><button class="asm-data asm-button">c.ebreak</button></details><details><summary class="result-row-data">B</summary><button class="asm-data asm-button">add.uw</button><button class="asm-data asm-button">sh1add</button><button class="asm-data asm-button">sh1add.uw</button><button class="asm-data asm-button">sh2add</button><button class="asm-data asm-button">sh2add.uw</button><button class="asm-data asm-button">sh3add</button><button class="asm-data asm-button">sh3add.uw</button><button class="asm-data asm-button">slli.uw</button></details><details><summary class="result-row-data">Priv</summary><button class="asm-data asm-button">sret</button><button class="asm-data asm-button">mret</button><button class="asm-data asm-button">wfi</button></details><details><summary class="result-row-data">RV32I</summary><button class="asm-data asm-button">lui</button><button class="asm-data asm-button">auipc</button><button class="asm-data asm-button">jal</button><button class="asm-data asm-button">jalr</button><button class="asm-data asm-button">beq</button><button class="asm-data asm-button">bne</button><button class="asm-data asm-button">blt</button><button class="asm-data asm-button">bge</button><button class="asm-data asm-button">bltu</button><button class="asm-data asm-button">bgeu</button><button class="asm-data asm-button">lb</button><button class="asm-data asm-button">lh</button><button class="asm-data asm-button">lw</button><button class="asm-data asm-button">lbu</button><button class="asm-data asm-button">lhu</button><button class="asm-data asm-button">sb</button><button class="asm-data asm-button">sh</button><button class="asm-data asm-button">sw</button><button class="asm-data asm-button">addi</button><button class="asm-data asm-button">slti</button><button class="asm-data asm-button">sltiu</button><button class="asm-data asm-button">xori</button><button class="asm-data asm-button">ori</button><button class="asm-data asm-button">andi</button><button class="asm-data asm-button">slli</button><button class="asm-data asm-button">srli</button><button class="asm-data asm-button">srai</button><button class="asm-data asm-button">add</button><button class="asm-data asm-button">sub</button><button class="asm-data asm-button">sll</button><button class="asm-data asm-button">slt</button><button class="asm-data asm-button">sltu</button><button class="asm-data asm-button">xor</button><button class="asm-data asm-button">srl</button><button class="asm-data asm-button">sra</button><button class="asm-data asm-button">or</button><button class="asm-data asm-button">and</button><button class="asm-data asm-button">fence</button><button class="asm-data asm-button">ecall</button><button class="asm-data asm-button">ebreak</button></details><details><summary class="result-row-data">RV64I</summary><button class="asm-data asm-button">addiw</button><button class="asm-data asm-button">slliw</button><button class="asm-data asm-button">srliw</button><button class="asm-data asm-button">sraiw</button><button class="asm-data asm-button">addw</button><button class="asm-data asm-button">subw</button><button class="asm-data asm-button">sllw</button><button class="asm-data asm-button">srlw</button><button class="asm-data asm-button">sraw</button><button class="asm-data asm-button">ld</button><button class="asm-data asm-button">lwu</button><button class="asm-data asm-button">sd</button></details><details><summary class="result-row-data">RV128I</summary><button class="asm-data asm-button">addid</button><button class="asm-data asm-button">sllid</button><button class="asm-data asm-button">srlid</button><button class="asm-data asm-button">sraid</button><button class="asm-data asm-button">addd</button><button class="asm-data asm-button">subd</button><button class="asm-data asm-button">slld</button><button class="asm-data asm-button">srld</button><button class="asm-data asm-button">srad</button><button class="asm-data asm-button">lq</button><button class="asm-data asm-button">ldu</button><button class="asm-data asm-button">sq</button></details><details><summary class="result-row-data">Zifencei</summary><button class="asm-data asm-button">fence.i</button></details><details><summary class="result-row-data">Zicsr</summary><button class="asm-data asm-button">csrrw</button><button class="asm-data asm-button">csrrs</button><button class="asm-data asm-button">csrrc</button><button class="asm-data asm-button">csrrwi</button><button class="asm-data asm-button">csrrsi</button><button class="asm-data asm-button">csrrci</button></details><details><summary class="result-row-data">M</summary><button class="asm-data asm-button">mul</button><button class="asm-data asm-button">mulh</button><button class="asm-data asm-button">mulhsu</button><button class="asm-data asm-button">mulhu</button><button class="asm-data asm-button">div</button><button class="asm-data asm-button">divu</button><button class="asm-data asm-button">rem</button><button class="asm-data asm-button">remu</button><button class="asm-data asm-button">mulw</button><button class="asm-data asm-button">divw</button><button class="asm-data asm-button">divuw</button><button class="asm-data asm-button">remw</button><button class="asm-data asm-button">remuw</button><button class="asm-data asm-button">muld</button><button class="asm-data asm-button">divd</button><button class="asm-data asm-button">divud</button><button class="asm-data asm-button">remd</button><button class="asm-data asm-button">remud</button></details><details><summary class="result-row-data">A</summary><button class="asm-data asm-button">lr.w</button><button class="asm-data asm-button">sc.w</button><button class="asm-data asm-button">amoswap.w</button><button class="asm-data asm-button">amoadd.w</button><button class="asm-data asm-button">amoxor.w</button><button class="asm-data asm-button">amoand.w</button><button class="asm-data asm-button">amoor.w</button><button class="asm-data asm-button">amomin.w</button><button class="asm-data asm-button">amomax.w</button><button class="asm-data asm-button">amominu.w</button><button class="asm-data asm-button">amomaxu.w</button><button class="asm-data asm-button">lr.d</button><button class="asm-data asm-button">sc.d</button><button class="asm-data asm-button">amoswap.d</button><button class="asm-data asm-button">amoadd.d</button><button class="asm-data asm-button">amoxor.d</button><button class="asm-data asm-button">amoand.d</button><button class="asm-data asm-button">amoor.d</button><button class="asm-data asm-button">amomin.d</button><button class="asm-data asm-button">amomax.d</button><button class="asm-data asm-button">amominu.d</button><button class="asm-data asm-button">amomaxu.d</button><button class="asm-data asm-button">lr.q</button><button class="asm-data asm-button">sc.q</button><button class="asm-data asm-button">amoswap.q</button><button class="asm-data asm-button">amoadd.q</button><button class="asm-data asm-button">amoxor.q</button><button class="asm-data asm-button">amoand.q</button><button class="asm-data asm-button">amoor.q</button><button class="asm-data asm-button">amomin.q</button><button class="asm-data asm-button">amomax.q</button><button class="asm-data asm-button">amominu.q</button><button class="asm-data asm-button">amomaxu.q</button></details><details><summary class="result-row-data">F</summary><button class="asm-data asm-button">flw</button><button class="asm-data asm-button">fsw</button><button class="asm-data asm-button">fmadd.s</button><button class="asm-data asm-button">fmsub.s</button><button class="asm-data asm-button">fnmadd.s</button><button class="asm-data asm-button">fnmsub.s</button><button class="asm-data asm-button">fadd.s</button><button class="asm-data asm-button">fsub.s</button><button class="asm-data asm-button">fmul.s</button><button class="asm-data asm-button">fdiv.s</button><button class="asm-data asm-button">fsqrt.s</button><button class="asm-data asm-button">fsgnj.s</button><button class="asm-data asm-button">fsgnjn.s</button><button class="asm-data asm-button">fsgnjx.s</button><button class="asm-data asm-button">fmin.s</button><button class="asm-data asm-button">fmax.s</button><button class="asm-data asm-button">feq.s</button><button class="asm-data asm-button">flt.s</button><button class="asm-data asm-button">fle.s</button><button class="asm-data asm-button">fcvt.w.s</button><button class="asm-data asm-button">fcvt.wu.s</button><button class="asm-data asm-button">fcvt.s.w</button><button class="asm-data asm-button">fcvt.s.wu</button><button class="asm-data asm-button">fclass.s</button><button class="asm-data asm-button">fmv.x.w</button><button class="asm-data asm-button">fmv.w.x</button><button class="asm-data asm-button">fcvt.l.s</button><button class="asm-data asm-button">fcvt.lu.s</button><button class="asm-data asm-button">fcvt.s.l</button><button class="asm-data asm-button">fcvt.s.lu</button><button class="asm-data asm-button">fcvt.t.s</button><button class="asm-data asm-button">fcvt.tu.s</button><button class="asm-data asm-button">fcvt.s.t</button><button class="asm-data asm-button">fcvt.s.tu</button></details><details><summary class="result-row-data">D</summary><button class="asm-data asm-button">fld</button><button class="asm-data asm-button">fsd</button><button class="asm-data asm-button">fmadd.d</button><button class="asm-data asm-button">fmsub.d</button><button class="asm-data asm-button">fnmadd.d</button><button class="asm-data asm-button">fnmsub.d</button><button class="asm-data asm-button">fadd.d</button><button class="asm-data asm-button">fsub.d</button><button class="asm-data asm-button">fmul.d</button><button class="asm-data asm-button">fdiv.d</button><button class="asm-data asm-button">fsqrt.d</button><button class="asm-data asm-button">fsgnj.d</button><button class="asm-data asm-button">fsgnjn.d</button><button class="asm-data asm-button">fsgnjx.d</button><button class="asm-data asm-button">fmin.d</button><button class="asm-data asm-button">fmax.d</button><button class="asm-data asm-button">feq.d</button><button class="asm-data asm-button">flt.d</button><button class="asm-data asm-button">fle.d</button><button class="asm-data asm-button">fcvt.w.d</button><button class="asm-data asm-button">fcvt.wu.d</button><button class="asm-data asm-button">fcvt.d.w</button><button class="asm-data asm-button">fcvt.d.wu</button><button class="asm-data asm-button">fcvt.s.d</button><button class="asm-data asm-button">fcvt.d.s</button><button class="asm-data asm-button">fclass.d</button><button class="asm-data asm-button">fmv.x.d</button><button class="asm-data asm-button">fmv.d.x</button><button class="asm-data asm-button">fcvt.l.d</button><button class="asm-data asm-button">fcvt.lu.d</button><button class="asm-data asm-button">fcvt.d.l</button><button class="asm-data asm-button">fcvt.d.lu</button><button class="asm-data asm-button">fcvt.t.d</button><button class="asm-data asm-button">fcvt.tu.d</button><button class="asm-data asm-button">fcvt.d.t</button><button class="asm-data asm-button">fcvt.d.tu</button></details><details><summary class="result-row-data">Q</summary><button class="asm-data asm-button">flq</button><button class="asm-data asm-button">fsq</button><button class="asm-data asm-button">fmadd.q</button><button class="asm-data asm-button">fmsub.q</button><button class="asm-data asm-button">fnmadd.q</button><button class="asm-data asm-button">fnmsub.q</button><button class="asm-data asm-button">fadd.q</button><button class="asm-data asm-button">fsub.q</button><button class="asm-data asm-button">fmul.q</button><button class="asm-data asm-button">fdiv.q</button><button class="asm-data asm-button">fsqrt.q</button><button class="asm-data asm-button">fsgnj.q</button><button class="asm-data asm-button">fsgnjn.q</button><button class="asm-data asm-button">fsgnjx.q</button><button class="asm-data asm-button">fmin.q</button><button class="asm-data asm-button">fmax.q</button><button class="asm-data asm-button">feq.q</button><button class="asm-data asm-button">flt.q</button><button class="asm-data asm-button">fle.q</button><button class="asm-data asm-button">fcvt.w.q</button><button class="asm-data asm-button">fcvt.wu.q</button><button class="asm-data asm-button">fcvt.q.w</button><button class="asm-data asm-button">fcvt.q.wu</button><button class="asm-data asm-button">fcvt.s.q</button><button class="asm-data asm-button">fcvt.q.s</button><button class="asm-data asm-button">fcvt.d.q</button><button class="asm-data asm-button">fcvt.q.d</button><button class="asm-data asm-button">fclass.q</button><button class="asm-data asm-button">fcvt.l.q</button><button class="asm-data asm-button">fcvt.lu.q</button><button class="asm-data asm-button">fcvt.q.l</button><button class="asm-data asm-button">fcvt.q.lu</button><button class="asm-data asm-button">fmv.x.q</button><button class="asm-data asm-button">fmv.q.x</button><button class="asm-data asm-button">fcvt.t.q</button><button class="asm-data asm-button">fcvt.tu.q</button><button class="asm-data asm-button">fcvt.q.t</button><button class="asm-data asm-button">fcvt.q.tu</button></details><details><summary class="result-row-data">C</summary><button class="asm-data asm-button">c.lwsp</button><button class="asm-data asm-button">c.ldsp</button><button class="asm-data asm-button">c.lqsp</button><button class="asm-data asm-button">c.flwsp</button><button class="asm-data asm-button">c.fldsp</button><button class="asm-data asm-button">c.swsp</button><button class="asm-data asm-button">c.sdsp</button><button class="asm-data asm-button">c.sqsp</button><button class="asm-data asm-button">c.fswsp</button><button class="asm-data asm-button">c.fsdsp</button><button class="asm-data asm-button">c.lw</button><button class="asm-data asm-button">c.ld</button><button class="asm-data asm-button">c.lq</button><button class="asm-data asm-button">c.flw</button><button class="asm-data asm-button">c.fld</button><button class="asm-data asm-button">c.sw</button><button class="asm-data asm-button">c.sd</button><button class="asm-data asm-button">c.sq</button><button class="asm-data asm-button">c.fsw</button><button class="asm-data asm-button">c.fsd</button><button class="asm-data asm-button">c.j</button><button class="asm-data asm-button">c.jal</button><button class="asm-data asm-button">c.jr</button><button class="asm-data asm-button">c.jalr</button><button class="asm-data asm-button">c.beqz</button><button class="asm-data asm-button">c.bnez</button><button class="asm-data asm-button">c.li</button><button class="asm-data asm-button">c.lui</button><button class="asm-data asm-button">c.addi</button><button class="asm-data asm-button">c.addiw</button><button class="asm-data asm-button">c.addi16sp</button><button class="asm-data asm-button">c.slli</button><button class="asm-data asm-button">c.slli64</button><button class="asm-data asm-button">c.addi4spn</button><button class="asm-data asm-button">c.srli</button><button class="asm-data asm-button">c.srli64</button><button class="asm-data asm-button">c.srai</button><button class="asm-data asm-button">c.srai64</button><button class="asm-data asm-button">c.andi</button><button class="asm-data asm-button">c.mv</button><button class="asm-data asm-button">c.add</button><button class="asm-data asm-button">c.and</button><button class="asm-data asm-button">c.or</button><button class="asm-data asm-button">c.xor</button><button class="asm-data asm-button">c.sub</button><button class="asm-data asm-button">c.subw</button><button class="asm-data asm-button">c.addw</button><button class="asm-data asm-button">c.nop</button><button class="asm-data asm-button">c.ebreak</button></details><details><summary class="result-row-data">B</summary><button class="asm-data asm-button">add.uw</button><button class="asm-data asm-button">sh1add</button><button class="asm-data asm-button">sh1add.uw</button><button class="asm-data asm-button">sh2add</button><button class="asm-data asm-button">sh2add.uw</button><button class="asm-data asm-button">sh3add</button><button class="asm-data asm-button">sh3add.uw</button><button class="asm-data asm-button">slli.uw</button></details><details><summary class="result-row-data">Priv</summary><button class="asm-data asm-button">sret</button><button class="asm-data asm-button">mret</button><button class="asm-data asm-button">wfi</button></details></div>
-        </div>
+<div class="accordion" id="isaAccordion"> 
+    <div class="accordion-item bg-dark text-white"> 
+    <h2 class="accordion-header" id="headingF"> 
+    <button class="accordion-button collapsed bg-secondary text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapseF" aria-expanded="false" aria-controls="collapseF">
+        F
+      </button>
+    </h2>
+    <div id="collapseF" class="accordion-collapse collapse" aria-labelledby="headingF" data-bs-parent="#isaAccordion">
+<div class="accordion-body d-flex flex-wrap">
+<button class="btn btn-primary btn-sm m-1">flw</button><button class="btn btn-primary btn-sm m-1">fsw</button><button class="btn btn-primary btn-sm m-1">fmadd.s</button><button class="btn btn-primary btn-sm m-1">fmsub.s</button><button class="btn btn-primary btn-sm m-1">fnmadd.s</button><button class="btn btn-primary btn-sm m-1">fnmsub.s</button><button class="btn btn-primary btn-sm m-1">fadd.s</button><button class="btn btn-primary btn-sm m-1">fsub.s</button><button class="btn btn-primary btn-sm m-1">fmul.s</button><button class="btn btn-primary btn-sm m-1">fdiv.s</button><button class="btn btn-primary btn-sm m-1">fsqrt.s</button><button class="btn btn-primary btn-sm m-1">fsgnj.s</button><button class="btn btn-primary btn-sm m-1">fsgnjn.s</button><button class="btn btn-primary btn-sm m-1">fsgnjx.s</button><button class="btn btn-primary btn-sm m-1">fmin.s</button><button class="btn btn-primary btn-sm m-1">fmax.s</button><button class="btn btn-primary btn-sm m-1">feq.s</button><button class="btn btn-primary btn-sm m-1">flt.s</button><button class="btn btn-primary btn-sm m-1">fle.s</button><button class="btn btn-primary btn-sm m-1">fcvt.w.s</button><button class="btn btn-primary btn-sm m-1">fcvt.wu.s</button><button class="btn btn-primary btn-sm m-1">fcvt.s.w</button><button class="btn btn-primary btn-sm m-1">fcvt.s.wu</button><button class="btn btn-primary btn-sm m-1">fclass.s</button><button class="btn btn-primary btn-sm m-1">fmv.x.w</button><button class="btn btn-primary btn-sm m-1">fmv.w.x</button><button class="btn btn-primary btn-sm m-1">fcvt.l.s</button><button class="btn btn-primary btn-sm m-1">fcvt.lu.s</button><button class="btn btn-primary btn-sm m-1">fcvt.s.l</button><button class="btn btn-primary btn-sm m-1">fcvt.s.lu</button><button class="btn btn-primary btn-sm m-1">fcvt.t.s</button><button class="btn btn-primary btn-sm m-1">fcvt.tu.s</button><button class="btn btn-primary btn-sm m-1">fcvt.s.t</button><button class="btn btn-primary btn-sm m-1">fcvt.s.tu</button></div>
+ </div>
+</div>
+<div class="accordion-item bg-dark text-white"><h2 class="accordion-header" id="headingD">
+    <button class="accordion-button collapsed bg-secondary text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapseD" aria-expanded="false" aria-controls="collapseD">
+    D 
+</button>
+  </h2>
+  <div id="collapseD" class="accordion-collapse collapse" aria-labelledby="headingD" data-bs-parent="#isaAccordion">
+    <div class="accordion-body d-flex flex-wrap">
+<button class="btn btn-primary btn-sm m-1">fld</button><button class="btn btn-primary btn-sm m-1">fsd</button><button class="btn btn-primary btn-sm m-1">fmadd.d</button><button class="btn btn-primary btn-sm m-1">fmsub.d</button><button class="btn btn-primary btn-sm m-1">fnmadd.d</button><button class="btn btn-primary btn-sm m-1">fnmsub.d</button><button class="btn btn-primary btn-sm m-1">fadd.d</button><button class="btn btn-primary btn-sm m-1">fsub.d</button><button class="btn btn-primary btn-sm m-1">fmul.d</button><button class="btn btn-primary btn-sm m-1">fdiv.d</button><button class="btn btn-primary btn-sm m-1">fsqrt.d</button><button class="btn btn-primary btn-sm m-1">fsgnj.d</button><button class="btn btn-primary btn-sm m-1">fsgnjn.d</button><button class="btn btn-primary btn-sm m-1">fsgnjx.d</button><button class="btn btn-primary btn-sm m-1">fmin.d</button><button class="btn btn-primary btn-sm m-1">fmax.d</button><button class="btn btn-primary btn-sm m-1">feq.d</button><button class="btn btn-primary btn-sm m-1">flt.d</button><button class="btn btn-primary btn-sm m-1">fle.d</button><button class="btn btn-primary btn-sm m-1">fcvt.w.d</button><button class="btn btn-primary btn-sm m-1">fcvt.wu.d</button><button class="btn btn-primary btn-sm m-1">fcvt.d.w</button><button class="btn btn-primary btn-sm m-1">fcvt.d.wu</button><button class="btn btn-primary btn-sm m-1">fcvt.s.d</button><button class="btn btn-primary btn-sm m-1">fcvt.d.s</button><button class="btn btn-primary btn-sm m-1">fclass.d</button><button class="btn btn-primary btn-sm m-1">fmv.x.d</button><button class="btn btn-primary btn-sm m-1">fmv.d.x</button><button class="btn btn-primary btn-sm m-1">fcvt.l.d</button><button class="btn btn-primary btn-sm m-1">fcvt.lu.d</button><button class="btn btn-primary btn-sm m-1">fcvt.d.l</button><button class="btn btn-primary btn-sm m-1">fcvt.d.lu</button><button class="btn btn-primary btn-sm m-1">fcvt.t.d</button><button class="btn btn-primary btn-sm m-1">fcvt.tu.d</button><button class="btn btn-primary btn-sm m-1">fcvt.d.t</button><button class="btn btn-primary btn-sm m-1">fcvt.d.tu</button></div>
+  </div>
+</div>
+<div class="accordion-item bg-dark text-white">
+    <h2 class="accordion-header" id="headingQ">
+        <button class="accordion-button collapsed bg-secondary text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapseQ" aria-expanded="false" aria-controls="collapseQ">
+            Q
+        </button>
+    </h2>
+    <div id="collapseQ" class="accordion-collapse collapse" aria-labelledby="headingQ" data-bs-parent="#isaAccordion">
+        <div class="accordion-body d-flex flex-wrap">
+<button class="btn btn-primary btn-sm m-1">flq</button><button class="btn btn-primary btn-sm m-1">fsq</button><button class="btn btn-primary btn-sm m-1">fmadd.q</button><button class="btn btn-primary btn-sm m-1">fmsub.q</button><button class="btn btn-primary btn-sm m-1">fnmadd.q</button><button class="btn btn-primary btn-sm m-1">fnmsub.q</button><button class="btn btn-primary btn-sm m-1">fadd.q</button><button class="btn btn-primary btn-sm m-1">fsub.q</button><button class="btn btn-primary btn-sm m-1">fmul.q</button><button class="btn btn-primary btn-sm m-1">fdiv.q</button><button class="btn btn-primary btn-sm m-1">fsqrt.q</button><button class="btn btn-primary btn-sm m-1">fsgnj.q</button><button class="btn btn-primary btn-sm m-1">fsgnjn.q</button><button class="btn btn-primary btn-sm m-1">fsgnjx.q</button><button class="btn btn-primary btn-sm m-1">fmin.q</button><button class="btn btn-primary btn-sm m-1">fmax.q</button><button class="btn btn-primary btn-sm m-1">feq.q</button><button class="btn btn-primary btn-sm m-1">flt.q</button><button class="btn btn-primary btn-sm m-1">fle.q</button><button class="btn btn-primary btn-sm m-1">fcvt.w.q</button><button class="btn btn-primary btn-sm m-1">fcvt.wu.q</button><button class="btn btn-primary btn-sm m-1">fcvt.q.w</button><button class="btn btn-primary btn-sm m-1">fcvt.q.wu</button><button class="btn btn-primary btn-sm m-1">fcvt.s.q</button><button class="btn btn-primary btn-sm m-1">fcvt.q.s</button><button class="btn btn-primary btn-sm m-1">fcvt.d.q</button><button class="btn btn-primary btn-sm m-1">fcvt.q.d</button><button class="btn btn-primary btn-sm m-1">fclass.q</button><button class="btn btn-primary btn-sm m-1">fcvt.l.q</button><button class="btn btn-primary btn-sm m-1">fcvt.lu.q</button><button class="btn btn-primary btn-sm m-1">fcvt.q.l</button><button class="btn btn-primary btn-sm m-1">fcvt.q.lu</button><button class="btn btn-primary btn-sm m-1">fmv.x.q</button><button class="btn btn-primary btn-sm m-1">fmv.q.x</button><button class="btn btn-primary btn-sm m-1">fcvt.t.q</button><button class="btn btn-primary btn-sm m-1">fcvt.tu.q</button><button class="btn btn-primary btn-sm m-1">fcvt.q.t</button><button class="btn btn-primary btn-sm m-1">fcvt.q.tu</button></div>
+</div>
+</div>
+<div class="accordion-item bg-dark text-white">
+    <h2 class="accordion-header" id="headingC"><button class="accordion-button collapsed bg-secondary text-white" type="button" data-bs-toggle="collapse" data-bs-target="#collapseC" aria-expanded="false" aria-controls="collapseC">
+       C </button>
+       </h2>
+<div id="collapseC" class="accordion-collapse collapse" aria-labelledby="headingC" data-bs-parent="#isaAccordion"><div class="accordion-body d-flex flex-wrap">
+<button class="btn btn-primary btn-sm m-1">c.lwsp</button><button class="btn btn-primary btn-sm m-1">c.ldsp</button><button class="btn btn-primary btn-sm m-1">c.lqsp</button><button class="btn btn-primary btn-sm m-1">c.flwsp</button><button class="btn btn-primary btn-sm m-1">c.fldsp</button><button class="btn btn-primary btn-sm m-1">c.swsp</button><button class="btn btn-primary btn-sm m-1">c.sdsp</button><button class="btn btn-primary btn-sm m-1">c.sqsp</button><button class="btn btn-primary btn-sm m-1">c.fswsp</button><button class="btn btn-primary btn-sm m-1">c.fsdsp</button><button class="btn btn-primary btn-sm m-1">c.lw</button><button class="btn btn-primary btn-sm m-1">c.ld</button><button class="btn btn-primary btn-sm m-1">c.lq</button><button class="btn btn-primary btn-sm m-1">c.flw</button><button class="btn btn-primary btn-sm m-1">c.fld</button><button class="btn btn-primary btn-sm m-1">c.sw</button><button class="btn btn-primary btn-sm m-1">c.sd</button><button class="btn btn-primary btn-sm m-1">c.sq</button><button class="btn btn-primary btn-sm m-1">c.fsw</button><button class="btn btn-primary btn-sm m-1">c.fsd</button><button class="btn btn-primary btn-sm m-1">c.j</button><button class="btn btn-primary btn-sm m-1">c.jal</button><button class="btn btn-primary btn-sm m-1">c.jr</button><button class="btn btn-primary btn-sm m-1">c.jalr</button><button class="btn btn-primary btn-sm m-1">c.beqz</button><button class="btn btn-primary btn-sm m-1">c.bnez</button><button class="btn btn-primary btn-sm m-1">c.li</button><button class="btn btn-primary btn-sm m-1">c.lui</button><button class="asm-data asm-button">c.addi</button><button class="btn btn-primary btn-sm m-1">c.addiw</button><button class="btn btn-primary btn-sm m-1">c.addi16sp</button><button class="btn btn-primary btn-sm m-1">c.slli</button><button class="btn btn-primary btn-sm m-1">c.slli64</button><button class="btn btn-primary btn-sm m-1">c.addi4spn</button><button class="btn btn-primary btn-sm m-1">c.srli</button><button class="btn btn-primary btn-sm m-1">c.srli64</button><button class="btn btn-primary btn-sm m-1">c.srai</button><button class="btn btn-primary btn-sm m-1">c.srai64</button><button class="btn btn-primary btn-sm m-1">c.andi</button><button class="btn btn-primary btn-sm m-1">c.mv</button><button class="btn btn-primary btn-sm m-1">c.add</button><button class="btn btn-primary btn-sm m-1">c.and</button><button class="btn btn-primary btn-sm m-1">c.or</button><button class="btn btn-primary btn-sm m-1">c.xor</button><button class="btn btn-primary btn-sm m-1">c.sub</button><button class="btn btn-primary btn-sm m-1">c.subw</button><button class="btn btn-primary btn-sm m-1">c.addw</button><button class="btn btn-primary btn-sm m-1">c.nop</button><button class="btn btn-primary btn-sm m-1">c.ebreak</button></div>
+    </div>
+  </div>
+<div class="accordion-item">
+    <h2 class="accordion-header" id="headingB">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseB" aria-expanded="false" aria-controls="collapseB">
+        B</button>
+    </h2>
+    <div id="collapseB" class="accordion-collapse collapse" aria-labelledby="headingB" data-bs-parent="#isaAccordion">
+      <div class="accordion-body">
+<button class="btn btn-primary btn-sm m-1">add.uw</button><button class="btn btn-primary btn-sm m-1">sh1add</button><button class="btn btn-primary btn-sm m-1">sh1add.uw</button><button class="btn btn-primary btn-sm m-1">sh2add</button><button class="btn btn-primary btn-sm m-1">sh2add.uw</button><button class="btn btn-primary btn-sm m-1">sh3add</button><button class="btn btn-primary btn-sm m-1">sh3add.uw</button><button class="btn btn-primary btn-sm m-1">slli.uw</button></div>
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="headingPriv">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePriv" aria-expanded="false" aria-controls="collapsePriv">
+        Priv</button>
+    </h2>
+    <div id="collapsePriv" class="accordion-collapse collapse" aria-labelledby="headingPriv" data-bs-parent="#isaAccordion">
+      <div class="accordion-body">
+<button class="btn btn-primary btn-sm m-1">sret</button><button class="btn btn-primary btn-sm m-1">mret</button><button class="btn btn-primary btn-sm m-1">wfi</button></details><details><summary class="btn btn-primary btn-sm m-1">RV32I</summary><button class="btn btn-primary btn-sm m-1">lui</button><button class="btn btn-primary btn-sm m-1">auipc</button><button class="btn btn-primary btn-sm m-1">jal</button><button class="btn btn-primary btn-sm m-1">jalr</button><button class="btn btn-primary btn-sm m-1">beq</button><button class="btn btn-primary btn-sm m-1">bne</button><button class="btn btn-primary btn-sm m-1">blt</button><button class="btn btn-primary btn-sm m-1">bge</button><button class="btn btn-primary btn-sm m-1">bltu</button><button class="btn btn-primary btn-sm m-1">bgeu</button><button class="btn btn-primary btn-sm m-1">lb</button><button class="btn btn-primary btn-sm m-1">lh</button><button class="btn btn-primary btn-sm m-1">lw</button><button class="btn btn-primary btn-sm m-1">lbu</button><button class="btn btn-primary btn-sm m-1">lhu</button><button class="btn btn-primary btn-sm m-1">sb</button><button class="btn btn-primary btn-sm m-1">sh</button><button class="btn btn-primary btn-sm m-1">sw</button><button class="btn btn-primary btn-sm m-1">addi</button><button class="btn btn-primary btn-sm m-1">slti</button><button class="btn btn-primary btn-sm m-1">sltiu</button><button class="btn btn-primary btn-sm m-1">xori</button><button class="btn btn-primary btn-sm m-1">ori</button><button class="btn btn-primary btn-sm m-1">andi</button><button class="btn btn-primary btn-sm m-1">slli</button><button class="btn btn-primary btn-sm m-1">srli</button><button class="btn btn-primary btn-sm m-1">srai</button><button class="btn btn-primary btn-sm m-1">add</button><button class="btn btn-primary btn-sm m-1">sub</button><button class="btn btn-primary btn-sm m-1">sll</button><button class="btn btn-primary btn-sm m-1">slt</button><button class="btn btn-primary btn-sm m-1">sltu</button><button class="btn btn-primary btn-sm m-1">xor</button><button class="btn btn-primary btn-sm m-1">srl</button><button class="btn btn-primary btn-sm m-1">sra</button><button class="btn btn-primary btn-sm m-1">or</button><button class="btn btn-primary btn-sm m-1">and</button><button class="btn btn-primary btn-sm m-1">fence</button><button class="btn btn-primary btn-sm m-1">ecall</button><button class="btn btn-primary btn-sm m-1">ebreak</button></div>
+    </div>
+  </div>
+<div class="accordion" id="isaAccordion">
+<div class="accordion-item">
+    <h2 class="accordion-header" id="headingRV64I">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseRV64I" aria-expanded="false" aria-controls="collapseRV64I">
+        RV64I
+      </button>
+    </h2>
+    <div id="collapseRV64I" class="accordion-collapse collapse" aria-labelledby="headingRV64I" data-bs-parent="#isaAccordion">
+      <div class="accordion-body d-flex flex-wrap">
+<button class="btn btn-primary btn-sm m-1">addiw</button><button class="btn btn-primary btn-sm m-1">slliw</button><button class="btn btn-primary btn-sm m-1">srliw</button><button class="btn btn-primary btn-sm m-1">sraiw</button><button class="btn btn-primary btn-sm m-1">addw</button><button class="btn btn-primary btn-sm m-1">subw</button><button class="btn btn-primary btn-sm m-1">sllw</button><button class="btn btn-primary btn-sm m-1">srlw</button><button class="btn btn-primary btn-sm m-1">sraw</button><button class="btn btn-primary btn-sm m-1">ld</button><button class="btn btn-primary btn-sm m-1">lwu</button><button class="btn btn-primary btn-sm m-1">sd</button></div>
+    </div>
+  </div>
+<div class="accordion-item">
+    <h2 class="accordion-header" id="headingRV128I">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseRV128I" aria-expanded="false" aria-controls="collapseRV128I">
+        RV128I
+      </button>
+    </h2>
+    <div id="collapseRV128I" class="accordion-collapse collapse" aria-labelledby="headingRV128I" data-bs-parent="#isaAccordion">
+      <div class="accordion-body d-flex flex-wrap">
+<button class="btn btn-primary btn-sm m-1">addid</button><button class="btn btn-primary btn-sm m-1">sllid</button><button class="btn btn-primary btn-sm m-1">srlid</button><button class="btn btn-primary btn-sm m-1">sraid</button><button class="btn btn-primary btn-sm m-1">addd</button><button class="btn btn-primary btn-sm m-1">subd</button><button class="btn btn-primary btn-sm m-1">slld</button><button class="btn btn-primary btn-sm m-1">srld</button><button class="btn btn-primary btn-sm m-1">srad</button><button class="btn btn-primary btn-sm m-1">lq</button><button class="btn btn-primary btn-sm m-1">ldu</button><button class="btn btn-primary btn-sm m-1">sq</button></div>
+    </div>
+  </div>
+<div class="accordion" id="isaAccordion"><div class="accordion-item">
+    <h2 class="accordion-header" id="headingZifencei">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseZifencei" aria-expanded="false" aria-controls="collapseZifencei">
+        Zifencei </button>
+    </h2>
+    <div id="collapseZifencei" class="accordion-collapse collapse" aria-labelledby="headingZifencei" data-bs-parent="#isaAccordion">
+      <div class="accordion-body">
+<button class="btn btn-primary btn-sm m-1">fence.i</button></details><details><summary class="btn btn-primary btn-sm m-1">Zicsr</summary><button class="btn btn-primary btn-sm m-1">csrrw</button><button class="btn btn-primary btn-sm m-1">csrrs</button><button class="btn btn-primary btn-sm m-1">csrrc</button><button class="btn btn-primary btn-sm m-1">csrrwi</button><button class="btn btn-primary btn-sm m-1">csrrsi</button><button class="btn btn-primary btn-sm m-1">csrrci</button></div>
+    </div>
+  </div>
+  <div class="accordion-item">
+    <h2 class="accordion-header" id="headingZicsr">
+      <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseZicsr" aria-expanded="false" aria-controls="collapseZicsr">
+        Zicsr
+      </button>
+    </h2>
+    <div id="collapseZicsr" class="accordion-collapse collapse" aria-labelledby="headingZicsr" data-bs-parent="#isaAccordion">
+      <div class="accordion-body d-flex flex-wrap">
+<button class="btn btn-primary btn-sm m-1">mul</button><button class="btn btn-primary btn-sm m-1">mulh</button><button class="btn btn-primary btn-sm m-1">mulhsu</button><button class="btn btn-primary btn-sm m-1">mulhu</button><button class="btn btn-primary btn-sm m-1">div</button><button class="btn btn-primary btn-sm m-1">divu</button><button class="btn btn-primary btn-sm m-1">rem</button><button class="btn btn-primary btn-sm m-1">remu</button><button class="btn btn-primary btn-sm m-1">mulw</button><button class="btn btn-primary btn-sm m-1">divw</button><button class="btn btn-primary btn-sm m-1">divuw</button><button class="btn btn-primary btn-sm m-1">remw</button><button class="btn btn-primary btn-sm m-1">remuw</button><button class="btn btn-primary btn-sm m-1">muld</button><button class="btn btn-primary btn-sm m-1">divd</button><button class="btn btn-primary btn-sm m-1">divud</button><button class="btn btn-primary btn-sm m-1">remd</button><button class="btn btn-primary btn-sm m-1">remud</button></div>
+    </div>
+  </div>
+</div>
+<div class="accordion-item">
+  <h2 class="accordion-header" id="headingA">
+    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseA" aria-expanded="false" aria-controls="collapseA">
+      A
+    </button>
+  </h2>
+  <div id="collapseA" class="accordion-collapse collapse" aria-labelledby="headingA" data-bs-parent="#isaAccordion">
+    <div class="accordion-body d-flex flex-wrap">
+<button class="btn btn-primary btn-sm m-1">lr.w</button><button class="btn btn-primary btn-sm m-1">sc.w</button><button class="btn btn-primary btn-sm m-1">amoswap.w</button><button class="btn btn-primary btn-sm m-1">amoadd.w</button><button class="btn btn-primary btn-sm m-1">amoxor.w</button><button class="btn btn-primary btn-sm m-1">amoand.w</button><button class="btn btn-primary btn-sm m-1">amoor.w</button><button class="btn btn-primary btn-sm m-1">amomin.w</button><button class="btn btn-primary btn-sm m-1">amomax.w</button><button class="btn btn-primary btn-sm m-1">amominu.w</button><button class="btn btn-primary btn-sm m-1">amomaxu.w</button><button class="btn btn-primary btn-sm m-1">lr.d</button><button class="btn btn-primary btn-sm m-1">sc.d</button><button class="btn btn-primary btn-sm m-1">amoswap.d</button><button class="btn btn-primary btn-sm m-1">amoadd.d</button><button class="btn btn-primary btn-sm m-1">amoxor.d</button><button class="btn btn-primary btn-sm m-1">amoand.d</button><button class="btn btn-primary btn-sm m-1">amoor.d</button><button class="btn btn-primary btn-sm m-1">amomin.d</button><button class="btn btn-primary btn-sm m-1">amomax.d</button><button class="btn btn-primary btn-sm m-1">amominu.d</button><button class="btn btn-primary btn-sm m-1">amomaxu.d</button><button class="btn btn-primary btn-sm m-1">lr.q</button><button class="btn btn-primary btn-sm m-1">sc.q</button><button class="btn btn-primary btn-sm m-1">amoswap.q</button><button class="btn btn-primary btn-sm m-1">amoadd.q</button><button class="btn btn-primary btn-sm m-1">amoxor.q</button><button class="btn btn-primary btn-sm m-1">amoand.q</button><button class="btn btn-primary btn-sm m-1">amoor.q</button><button class="btn btn-primary btn-sm m-1">amomin.q</button><button class="btn btn-primary btn-sm m-1">amomax.q</button><button class="btn btn-primary btn-sm m-1">amominu.q</button><button class="btn btn-primary btn-sm m-1">amomaxu.q</button></div>
+  </div>
+</div>
+<div class="accordion-item">
+  <h2 class="accordion-header" id="headingF">
+    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseF" aria-expanded="false" aria-controls="collapseF">
+      F
+    </button>
+  </h2>
+  <div id="collapseF" class="accordion-collapse collapse" aria-labelledby="headingF" data-bs-parent="#isaAccordion">
+    <div class="accordion-body d-flex flex-wrap">
+<button class="btn btn-primary btn-sm m-1">flw</button><button class="btn btn-primary btn-sm m-1">fsw</button><button class="btn btn-primary btn-sm m-1">fmadd.s</button><button class="btn btn-primary btn-sm m-1">fmsub.s</button><button class="btn btn-primary btn-sm m-1">fnmadd.s</button><button class="btn btn-primary btn-sm m-1">fnmsub.s</button><button class="btn btn-primary btn-sm m-1">fadd.s</button><button class="btn btn-primary btn-sm m-1">fsub.s</button><button class="btn btn-primary btn-sm m-1">fmul.s</button><button class="btn btn-primary btn-sm m-1">fdiv.s</button><button class="btn btn-primary btn-sm m-1">fsqrt.s</button><button class="btn btn-primary btn-sm m-1">fsgnj.s</button><button class="btn btn-primary btn-sm m-1">fsgnjn.s</button><button class="btn btn-primary btn-sm m-1">fsgnjx.s</button><button class="btn btn-primary btn-sm m-1">fmin.s</button><button class="btn btn-primary btn-sm m-1">fmax.s</button><button class="btn btn-primary btn-sm m-1">feq.s</button><button class="btn btn-primary btn-sm m-1">flt.s</button><button class="btn btn-primary btn-sm m-1">fle.s</button><button class="btn btn-primary btn-sm m-1">fcvt.w.s</button><button class="btn btn-primary btn-sm m-1">fcvt.wu.s</button><button class="btn btn-primary btn-sm m-1">fcvt.s.w</button><button class="btn btn-primary btn-sm m-1">fcvt.s.wu</button><button class="btn btn-primary btn-sm m-1">fclass.s</button><button class="btn btn-primary btn-sm m-1">fmv.x.w</button><button class="btn btn-primary btn-sm m-1">fmv.w.x</button><button class="btn btn-primary btn-sm m-1">fcvt.l.s</button><button class="btn btn-primary btn-sm m-1">fcvt.lu.s</button><button class="btn btn-primary btn-sm m-1">fcvt.s.l</button><button class="btn btn-primary btn-sm m-1">fcvt.s.lu</button><button class="btn btn-primary btn-sm m-1">fcvt.t.s</button><button class="btn btn-primary btn-sm m-1">fcvt.tu.s</button><button class="btn btn-primary btn-sm m-1">fcvt.s.t</button><button class="btn btn-primary btn-sm m-1">fcvt.s.tu</button> </div>
+  </div>
+</div>
+<div class="accordion-item">
+  <h2 class="accordion-header" id="headingD">
+    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseD" aria-expanded="false" aria-controls="collapseD">
+      D
+    </button>
+  </h2>
+  <div id="collapseD" class="accordion-collapse collapse" aria-labelledby="headingD" data-bs-parent="#isaAccordion">
+    <div class="accordion-body d-flex flex-wrap">
+<button class="btn btn-primary btn-sm m-1">fld</button><button class="btn btn-primary btn-sm m-1">fsd</button><button class="btn btn-primary btn-sm m-1">fmadd.d</button><button class="btn btn-primary btn-sm m-1">fmsub.d</button><button class="btn btn-primary btn-sm m-1">fnmadd.d</button><button class="btn btn-primary btn-sm m-1">fnmsub.d</button><button class="btn btn-primary btn-sm m-1">fadd.d</button><button class="btn btn-primary btn-sm m-1">fsub.d</button><button class="btn btn-primary btn-sm m-1">fmul.d</button><button class="btn btn-primary btn-sm m-1">fdiv.d</button><button class="btn btn-primary btn-sm m-1">fsqrt.d</button><button class="btn btn-primary btn-sm m-1">fsgnj.d</button><button class="btn btn-primary btn-sm m-1">fsgnjn.d</button><button class="btn btn-primary btn-sm m-1">fsgnjx.d</button><button class="btn btn-primary btn-sm m-1">fmin.d</button><button class="btn btn-primary btn-sm m-1">fmax.d</button><button class="btn btn-primary btn-sm m-1">feq.d</button><button class="btn btn-primary btn-sm m-1">flt.d</button><button class="btn btn-primary btn-sm m-1">fle.d</button><button class="btn btn-primary btn-sm m-1">fcvt.w.d</button><button class="btn btn-primary btn-sm m-1">fcvt.wu.d</button><button class="btn btn-primary btn-sm m-1">fcvt.d.w</button><button class="btn btn-primary btn-sm m-1">fcvt.d.wu</button><button class="btn btn-primary btn-sm m-1">fcvt.s.d</button><button class="btn btn-primary btn-sm m-1">fcvt.d.s</button><button class="btn btn-primary btn-sm m-1">fclass.d</button><button class="btn btn-primary btn-sm m-1">fmv.x.d</button><button class="btn btn-primary btn-sm m-1">fmv.d.x</button><button class="btn btn-primary btn-sm m-1">fcvt.l.d</button><button class="btn btn-primary btn-sm m-1">fcvt.lu.d</button><button class="btn btn-primary btn-sm m-1">fcvt.d.l</button><button class="btn btn-primary btn-sm m-1">fcvt.d.lu</button><button class="btn btn-primary btn-sm m-1">fcvt.t.d</button><button class="btn btn-primary btn-sm m-1">fcvt.tu.d</button><button class="btn btn-primary btn-sm m-1">fcvt.d.t</button><button class="btn btn-primary btn-sm m-1">fcvt.d.tu</button></div>
+  </div>
+</div>
+<div class="accordion-item">
+  <h2 class="accordion-header" id="headingQ">
+    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseQ" aria-expanded="false" aria-controls="collapseQ">
+      Q
+    </button>
+  </h2>
+  <div id="collapseQ" class="accordion-collapse collapse" aria-labelledby="headingQ" data-bs-parent="#isaAccordion">
+    <div class="accordion-body d-flex flex-wrap">
+<button class="btn btn-primary btn-sm m-1">flq</button><button class="btn btn-primary btn-sm m-1">fsq</button><button class="btn btn-primary btn-sm m-1">fmadd.q</button><button class="btn btn-primary btn-sm m-1">fmsub.q</button><button class="btn btn-primary btn-sm m-1">fnmadd.q</button><button class="btn btn-primary btn-sm m-1">fnmsub.q</button><button class="btn btn-primary btn-sm m-1">fadd.q</button><button class="btn btn-primary btn-sm m-1">fsub.q</button><button class="btn btn-primary btn-sm m-1">fmul.q</button><button class="btn btn-primary btn-sm m-1">fdiv.q</button><button class="btn btn-primary btn-sm m-1">fsqrt.q</button><button class="btn btn-primary btn-sm m-1">fsgnj.q</button><button class="btn btn-primary btn-sm m-1">fsgnjn.q</button><button class="btn btn-primary btn-sm m-1">fsgnjx.q</button><button class="btn btn-primary btn-sm m-1">fmin.q</button><button class="btn btn-primary btn-sm m-1">fmax.q</button><button class="btn btn-primary btn-sm m-1">feq.q</button><button class="btn btn-primary btn-sm m-1">flt.q</button><button class="btn btn-primary btn-sm m-1">fle.q</button><button class="btn btn-primary btn-sm m-1">fcvt.w.q</button><button class="btn btn-primary btn-sm m-1">fcvt.wu.q</button><button class="btn btn-primary btn-sm m-1">fcvt.q.w</button><button class="btn btn-primary btn-sm m-1">fcvt.q.wu</button><button class="btn btn-primary btn-sm m-1">fcvt.s.q</button><button class="btn btn-primary btn-sm m-1">fcvt.q.s</button><button class="btn btn-primary btn-sm m-1">fcvt.d.q</button><button class="btn btn-primary btn-sm m-1">fcvt.q.d</button><button class="btn btn-primary btn-sm m-1">fclass.q</button><button class="btn btn-primary btn-sm m-1">fcvt.l.q</button><button class="btn btn-primary btn-sm m-1">fcvt.lu.q</button><button class="btn btn-primary btn-sm m-1">fcvt.q.l</button><button class="btn btn-primary btn-sm m-1">fcvt.q.lu</button><button class="btn btn-primary btn-sm m-1">fmv.x.q</button><button class="btn btn-primary btn-sm m-1">fmv.q.x</button><button class="btn btn-primary btn-sm m-1">fcvt.t.q</button><button class="btn btn-primary btn-sm m-1">fcvt.tu.q</button><button class="btn btn-primary btn-sm m-1">fcvt.q.t</button><button class="btn btn-primary btn-sm m-1">fcvt.q.tu</button> </div>
+  </div>
+</div>
+<div class="accordion-item">
+  <h2 class="accordion-header" id="headingC">
+    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseC" aria-expanded="false" aria-controls="collapseC">
+      C
+    </button>
+  </h2>
+  <div id="collapseC" class="accordion-collapse collapse" aria-labelledby="headingC" data-bs-parent="#isaAccordion">
+    <div class="accordion-body d-flex flex-wrap">
+<button class="btn btn-primary btn-sm m-1">c.lwsp</button><button class="btn btn-primary btn-sm m-1">c.ldsp</button><button class="btn btn-primary btn-sm m-1">c.lqsp</button><button class="btn btn-primary btn-sm m-1">c.flwsp</button><button class="btn btn-primary btn-sm m-1">c.fldsp</button><button class="btn btn-primary btn-sm m-1">c.swsp</button><button class="btn btn-primary btn-sm m-1">c.sdsp</button><button class="btn btn-primary btn-sm m-1">c.sqsp</button><button class="btn btn-primary btn-sm m-1">c.fswsp</button><button class="btn btn-primary btn-sm m-1">c.fsdsp</button><button class="btn btn-primary btn-sm m-1">c.lw</button><button class="btn btn-primary btn-sm m-1">c.ld</button><button class="btn btn-primary btn-sm m-1">c.lq</button><button class="btn btn-primary btn-sm m-1">c.flw</button><button class="btn btn-primary btn-sm m-1">c.fld</button><button class="btn btn-primary btn-sm m-1">c.sw</button><button class="btn btn-primary btn-sm m-1">c.sd</button><button class="btn btn-primary btn-sm m-1">c.sq</button><button class="btn btn-primary btn-sm m-1">c.fsw</button><button class="btn btn-primary btn-sm m-1">c.fsd</button><button class="btn btn-primary btn-sm m-1">c.j</button><button class="btn btn-primary btn-sm m-1">c.jal</button><button class="btn btn-primary btn-sm m-1">c.jr</button><button class="btn btn-primary btn-sm m-1">c.jalr</button><button class="btn btn-primary btn-sm m-1">c.beqz</button><button class="btn btn-primary btn-sm m-1">c.bnez</button><button class="btn btn-primary btn-sm m-1">c.li</button><button class="btn btn-primary btn-sm m-1">c.lui</button><button class="btn btn-primary btn-sm m-1">c.addi</button><button class="btn btn-primary btn-sm m-1">c.addiw</button><button class="btn btn-primary btn-sm m-1">c.addi16sp</button><button class="btn btn-primary btn-sm m-1">c.slli</button><button class="btn btn-primary btn-sm m-1">c.slli64</button><button class="btn btn-primary btn-sm m-1">c.addi4spn</button><button class="btn btn-primary btn-sm m-1">c.srli</button><button class="btn btn-primary btn-sm m-1">c.srli64</button><button class="btn btn-primary btn-sm m-1">c.srai</button><button class="btn btn-primary btn-sm m-1">c.srai64</button><button class="btn btn-primary btn-sm m-1">c.andi</button><button class="btn btn-primary btn-sm m-1">c.mv</button><button class="btn btn-primary btn-sm m-1">c.add</button><button class="btn btn-primary btn-sm m-1">c.and</button><button class="btn btn-primary btn-sm m-1">c.or</button><button class="btn btn-primary btn-sm m-1">c.xor</button><button class="btn btn-primary btn-sm m-1">c.sub</button><button class="btn btn-primary btn-sm m-1">c.subw</button><button class="btn btn-primary btn-sm m-1">c.addw</button><button class="btn btn-primary btn-sm m-1">c.nop</button><button class="btn btn-primary btn-sm m-1">c.ebreak</button></div>
+  </div>
+</div>
+<div class="accordion-item">
+  <h2 class="accordion-header" id="headingB">
+    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseB" aria-expanded="false" aria-controls="collapseB">
+      B
+    </button>
+  </h2>
+  <div id="collapseB" class="accordion-collapse collapse" aria-labelledby="headingB" data-bs-parent="#isaAccordion">
+    <div class="accordion-body d-flex flex-wrap">
+<button class="btn btn-primary btn-sm m-1">add.uw</button><button class="btn btn-primary btn-sm m-1">sh1add</button><button class="btn btn-primary btn-sm m-1">sh1add.uw</button><button class="btn btn-primary btn-sm m-1">sh2add</button><button class="btn btn-primary btn-sm m-1n">sh2add.uw</button><button class="btn btn-primary btn-sm m-1">sh3add</button><button class="btn btn-primary btn-sm m-1">sh3add.uw</button><button class="btn btn-primary btn-sm m-1">slli.uw</button></div>
+  </div>
+</div>
+<div class="accordion-item">
+  <h2 class="accordion-header" id="headingPriv">
+    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePriv" aria-expanded="false" aria-controls="collapsePriv">
+      Priv
+    </button>
+  </h2>
+  <div id="collapsePriv" class="accordion-collapse collapse" aria-labelledby="headingPriv" data-bs-parent="#isaAccordion">
+    <div class="accordion-body d-flex flex-wrap">
+<button class="btn btn-primary btn-sm m-1">sret</button><button class="btn btn-primary btn-sm m-1">mret</button><button class="btn btn-primary btn-sm m-1">wfi</button> </div>
+</div>
+    </div>
 
         <div id="search-modal-results">
-            <div id="search-outer-container">
+            <div id="search-outer-container" class="bg-light py-4">
                 <div id="search-container" class="container my-5">
-                    <span class="bg-transparent">[ Instruction ]</span>
-                    <div id="search-input-wrapper">
-                        <input id="search-placeholder">
-                        <input type="text" name="input" id="search-input" autofocus="" autocomplete="off">
+                    <span class="text-muted d-block mb-2">[ Instruction ]</span>
+                    <div id="search-input-wrapper" class="input-group mb-3">
+                        <input id="search-placeholder" class="form-control" placeholder="Placeholder..." readonly disabled>
+                        <input type="text" name="input" id="search-input" class="form-control" placeholder="Search instruction..." autocomplete="off" autofocus>
+                        <button id="parameter-button" class="btn btn-outline-secondary" type="button">Param</button>
                     </div>
-                    <button id="parameter-button"></button>
-                    <div id="search-result-list" hidden=""><span class="selected">add rd, rs1, rs2</span><span>add.uw rd, rs1, rs2</span><span>addd rd, rs1, rs2</span><span>addi rd, rs1, imm</span><span>addid rd, rs1, imm</span></div>
+                    <div id="search-result-list" class="list-group" hidden>
+                    <span class="list-group-item active">add rd, rs1, rs2</span><span class="list-group-item">add.uw rd, rs1, rs2</span><span class="list-group-item">addd rd, rs1, rs2</span><span class="list-group-item">addi rd, rs1, imm</span><span class="list-group-item">addid rd, rs1, imm</span></div>
                 </div>
+            </div>
             </div>
 
             <!-- Parameter container -->
-            <div id="modal-container" style="display: none;">
-                <div id="parameter-container">
-                    <span id="close">✔</span>
-                    <div class="parameter-row">
-                        <label class="switch">
-                            <input type="checkbox" id="abi">
-                            <span class="slider round"></span>
-                        </label>
-                        <label class="parameter-label" for="abi">ABI</label>
-                    </div>
-                    <div class="parameter-row">
-                        <select id="isa" name="isa">
-                        <option value="AUTO">AUTO</option><option value="RV32I">RV32I</option><option value="RV64I">RV64I</option><option value="RV128I">RV128I</option><option value="AUTO">AUTO</option><option value="RV32I">RV32I</option><option value="RV64I">RV64I</option><option value="RV128I">RV128I</option></select>
-                        <label class="parameter-label" for="isa">ISA</label>
-                    </div>
-                </div>
-            </div>
+            <div id="modal-container" class="d-none" tabindex="-1" style="display: none; background-color: rgba(0, 0, 0, 0.5);">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                              <div class="modal-header">
+        <h5 class="modal-title">Parameters</h5>
+        <button type="button" class="btn-close" id="close" aria-label="Close"></button>
+      </div>
 
-            <div id="results-outer-container">
-                <div id="results-container-box" style="display: none;">
-                    <span id="results-label" class="offset-label">[ Conversion ]</span>
-                    <div id="results-inner-container">
-                        <div class="results-container-spacing"></div>
-                        <div class="rows-container" id="valid-result">
-
-                            <div class="result-row result-row-title">Assembly = </div>
-                            <div class="result-row result-row-data">
-                                <div id="asm-data"></div>
-                                <button id="asm-copy" class="result-button copy-button">
-                                    <span class="button-tooltip copy-tooltip">Copy</span>
-                                </button>
-                                <span></span>
-                                <button id="asm-populate" class="result-button populate-button">
-                                    <span class="button-tooltip populate-tooltip">Use as Input</span>
-                                </button>
-                            </div>
-
-                            <div class="result-row result-row-title">Binary = </div>
-                            <div class="result-row result-row-data">
-                                <div id="binary-data">
-                                </div>
-                                <button id="binary-copy" class="result-button copy-button">
-                                    <span class="button-tooltip copy-tooltip">Copy</span>
-                                </button>
-                                <span></span>
-                                <button id="binary-populate" class="result-button populate-button">
-                                    <span class="button-tooltip populate-tooltip">Use as Input</span>
-                                </button>
-                            </div>
-
-                            <div class="result-row result-row-title">Hexadecimal = </div>
-                            <div class="result-row result-row-data">
-                                <div id="hex-data"></div>
-                                <button id="hex-copy" class="result-button copy-button">
-                                    <span class="button-tooltip copy-tooltip">Copy</span>
-                                </button>
-                                <span></span>
-                                <button id="hex-populate" class="result-button populate-button">
-                                    <span class="button-tooltip populate-tooltip">Use as Input</span>
-                                </button>
-                            </div>
-
-
-                            <div class="result-row result-row-title">Format = </div>
-                            <div class="result-row result-row-data" id="fmt-data"></div>
-
-                            <div class="result-row result-row-title">Instruction set = </div>
-                            <div class="result-row result-row-data" id="isa-data"></div>
-
-                            <div class="result-row result-row-title">Manual = </div>
-                            <div class="result-row result-row-data" id="isa-url"></div>
-                        </div>
-
-                        <div class="rows-container" id="error-container"></div>
-                        <div class="results-container-spacing"></div>
-                    </div>
-                </div>
-            </div>
+      <div class="modal-body">
+        <div class="mb-3 form-check form-switch">
+          <input class="form-check-input" type="checkbox" id="abi">
+          <label class="form-check-label" for="abi">ABI</label>
         </div>
+
+        <div class="mb-3">
+          <label for="isa" class="form-label">ISA</label>
+          <select class="form-select" id="isa" name="isa">
+            <option value="AUTO">AUTO</option>
+            <option value="RV32I">RV32I</option>
+            <option value="RV64I">RV64I</option>
+            <option value="RV128I">RV128I</option>
+          </select>
+        </div>
+      </div>
     </div>
+  </div>
+</div>
 
-    <div id="copyright-container">
-        <div id="copyright-box" class="bg-info text-white">Copyright © 2021-2023 <a href="https://luplab.cs.ucdavis.edu/">LupLab</a> @ University of California, Davis<br>This website and its components are licensed under the <a href="https://www.gnu.org/licenses/agpl-3.0.en.html">GNU AGPLv3</a> License</div>
+<div class="container my-5" id="results-container-box" style="display: none;">
+  <h5 class="text-secondary mb-4">[ Conversion ]</h5>
+
+  <div class="mb-3">
+    <h6 class="fw-bold">Assembly =</h6>
+    <div class="d-flex align-items-center flex-wrap gap-2">
+      <div id="asm-data" class="me-2"></div>
+      <button id="asm-copy" class="btn btn-outline-secondary btn-sm" title="Copy">📋</button>
+      <button id="asm-populate" class="btn btn-outline-primary btn-sm" title="Use as Input">↪</button>
     </div>
+  </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js" integrity="sha384-ndDqU0Gzau9qJ1lfW4pNLlhNTkCfHzAVBReH9diLvGRem5+R9g2FzA8ZGN954O5Q" crossorigin="anonymous"></script>
+  <div class="mb-3">
+    <h6 class="fw-bold">Binary =</h6>
+    <div class="d-flex align-items-center flex-wrap gap-2">
+      <div id="binary-data" class="me-2"></div>
+      <button id="binary-copy" class="btn btn-outline-secondary btn-sm" title="Copy">📋</button>
+      <button id="binary-populate" class="btn btn-outline-primary btn-sm" title="Use as Input">↪</button>
+    </div>
+  </div>
 
+  <div class="mb-3">
+    <h6 class="fw-bold">Hexadecimal =</h6>
+    <div class="d-flex align-items-center flex-wrap gap-2">
+      <div id="hex-data" class="me-2"></div>
+      <button id="hex-copy" class="btn btn-outline-secondary btn-sm" title="Copy">📋</button>
+      <button id="hex-populate" class="btn btn-outline-primary btn-sm" title="Use as Input">↪</button>
+    </div>
+  </div>
 
+  <div class="mb-2"><strong>Format =</strong> <span id="fmt-data"></span></div>
+  <div class="mb-2"><strong>Instruction set =</strong> <span id="isa-data"></span></div>
+  <div class="mb-2"><strong>Manual =</strong> <span id="isa-url"></span></div>
 
-<script type="module" src="main.js"></script>
+  <div id="error-container" class="mt-3"></div>
+</div>
 
-  
-
-
-<!-- Code injected by live-server -->
-<script>
-	// <![CDATA[  <-- For SVG support
-	if ('WebSocket' in window) {
-		(function () {
-			function refreshCSS() {
-				var sheets = [].slice.call(document.getElementsByTagName("link"));
-				var head = document.getElementsByTagName("head")[0];
-				for (var i = 0; i < sheets.length; ++i) {
-					var elem = sheets[i];
-					var parent = elem.parentElement || head;
-					parent.removeChild(elem);
-					var rel = elem.rel;
-					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
-						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
-						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
-					}
-					parent.appendChild(elem);
-				}
-			}
-			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
-			var address = protocol + window.location.host + window.location.pathname + '/ws';
-			var socket = new WebSocket(address);
-			socket.onmessage = function (msg) {
-				if (msg.data == 'reload') window.location.reload();
-				else if (msg.data == 'refreshcss') refreshCSS();
-			};
-			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
-				console.log('Live reload enabled.');
-				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
-			}
-		})();
-	}
-	else {
-		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
-	}
-	// ]]>
-</script>
-</body></html>
+<footer class="mt-5">
+  <div class="bg-info text-white text-center p-3">
+    Copyright © 2021-2023
+    <a href="https://luplab.cs.ucdavis.edu/" class="text-white fw-bold">LupLab</a>
+    @ University of California, Davis<br />
+    Licensed under the
+    <a href="https://www.gnu.org/licenses/agpl-3.0.en.html" class="text-white">GNU AGPLv3</a> License
+  </div>
+</footer>
