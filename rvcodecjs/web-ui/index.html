@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>rvcodec.js · RISC-V Instruction Encoder/Decoder</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-ENjdO4Dr2bkBIFxQpeoA6DQD1hAi9pSLXnbfENzprJhpuuCOmLASjvB1I4My4U8+"crossorigin="anonymous"/>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="./assets/favicon.png" />
+
+    <!-- Page properties -->
+    <meta name="author" content="LupLab @ UC Davis" />
+    <meta name="description" content="RISC-V Instruction Encoder/Decoder" />
+    <meta name="keywords" content="riscv, risc-v, instruction, decoder, encoder, converter" />
+
+    <!-- Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HH77KGXNEB"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-HH77KGXNEB');
+        /* Cookieless experience */
+        gtag('consent', 'default', {
+            ad_storage: 'denied',
+            analytics_storage: 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied',
+            functionality_storage: 'denied',
+            personalization_storage: 'denied',
+            security_storage: 'denied'
+        });
+    </script>
+  </head>
+
+  <header class="bg-body text-body min-vh-100 d-flex flex-column">
+
+    <section class="p-5 text-center bg-body-tertiary rounded-3">
+        <div class="container py-5">
+            <h1 class="display-5 fw-bold">rvcodec.js</h1>
+            <p class="fs-4">Encode and Decode instructions RISC‑V clearly and easily.</p>
+            <a class="btn btn-primary btn-lg" href="#app" role="button">Get Started Now!</a>
+        </div>
+    </section>
+
+    <header class="py-4 bg-dark text-white text-center">
+      <div class="container">  
+        <h1 class="h4 mb-0">[ RISC-V Instruction Encoder/Decoder ]</h1>
+        </div>
+    </header>
+
+    <main id="app" class="mb-5 flex-grow-1">
+        <div class="card shadow-sm">
+            <div class="card-body">
+
+        <div class="mb-4">
+            <label for="search-input" class="form-label">[ Instruction ]</label>
+            <input type="text" id="search-input" name="input" class="form-control" autofocus autocomplete="off" />
+        </div>
+
+        <!-- Parameter container -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+            <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" id="abi">
+                <label class="form-check-label" for="abi">ABI</label>
+            </div>
+        </div>
+            <div class="col-md-6">
+                <label for="isa" class="form-label">ISA</label>
+                <select class="form-select" id="isa" name="isa">
+
+                </select>
+            </div>
+        </div>
+
+        <div class="bg-white border rounded p-4">
+            <h5 class="mb-4 text-primary">[ Conversion ]</h5>
+            <div id="valid-result">
+
+            <div class="mb-3">
+                <strong>Assembly =</strong>
+                <div class="d-flex align-items-center mt-1">
+                    <div id="asm-data" class="flex-grow-1"></div>
+                    <button id="asm-copy" class="btn btn-outline-secondary btn-sm me-2" type="button" title="Copy">Copy</button>
+                    <button id="asm-populate" class="btn btn-outline-primary btn-sm" type="button" title="Use as Input">Use as Input</button>
+                </div>
+            </div>
+
+                <div class="mb-3">
+                    <strong>Binary =</strong>
+                <div class="d-flex align-items-center mt-1">
+                    <div id="binary-data" class="flex-grow-1"></div>
+                    <button id="binary-copy" class="btn btn-outline-secondary btn-sm me-2" type="button" title="Copy">Copy</button>
+                    <button id="binary-populate" class="btn btn-outline-primary btn-sm" type="button" title="Use as Input">Use as Input</button>
+                </div>
+                </div>
+
+                <div class="mb-3">
+                    <strong>Hexadecimal =</strong>
+                <div class="d-flex align-items-center mt-1">
+                    <div id="hex-data" class="flex-grow-1"></div>
+                    <button id="hex-copy" class="btn btn-outline-secondary btn-sm me-2" type="button" title="Copy">Copy</button>
+                    <button id="hex-populate" class="btn btn-outline-primary btn-sm" type="button" title="Use as Input">Use as Input</button>
+                </div>
+                
+                <div class="mb-3">
+                    <strong>Format =</strong>
+                <div id="fmt-data" class="ms-2"></div>
+            </div>
+                <div class="mb-3">
+                    <strong>Instruction set =</strong>
+                <div id="isa-data" class="ms-2"></div>
+                </div>
+                <div class="mb-3">
+                    <strong>Manual =</strong>
+                </div>
+                <div id="isa-url" class="ms-2"></div>
+                </div>
+                </div>
+                </div>
+                
+            </div>
+            </div>
+        </main>
+            <footer class="text-center py-3 small text-muted">
+                Copyright © 2021-2023 <a href="https://luplab.cs.ucdavis.edu/">LupLab</a> @ University of California, Davis<br/>This website and its components are licensed under the <a href="https://www.gnu.org/licenses/agpl-3.0.en.html">GNU AGPLv3</a> License
+            </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-HoA8m+0j2fv7M0+2jV4iwOWn+w8zShQZpoBrK6s7gQFQroGZ+zT0McH28+GhJY49" crossorigin="anonymous"></script>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>

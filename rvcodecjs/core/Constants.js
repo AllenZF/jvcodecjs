@@ -369,6 +369,19 @@ export const ISA_A = {
   'amomaxu.q': { isa: 'RV128A', fmt: 'R-type', funct5: '11100', funct3: '100', opcode: OPCODE.AMO },
 }
 
+// B instruction set
+export const ISA_B = {
+  // Zba instructions
+  'add.uw':     { isa: 'RV64B', fmt:  'R-type', funct7: '0000100', funct3: '000', opcode: OPCODE.OP_32    },
+  'sh1add':     { isa: 'RV32B', fmt:  'R-type', funct7: '0010000', funct3: '010', opcode: OPCODE.OP       },
+  'sh1add.uw':  { isa: 'RV64B', fmt:  'R-type', funct7: '0010000', funct3: '010', opcode: OPCODE.OP_32    },
+  'sh2add':     { isa: 'RV32B', fmt:  'R-type', funct7: '0010000', funct3: '100', opcode: OPCODE.OP       },
+  'sh2add.uw':  { isa: 'RV64B', fmt:  'R-type', funct7: '0010000', funct3: '100', opcode: OPCODE.OP_32    },
+  'sh3add':     { isa: 'RV32B', fmt:  'R-type', funct7: '0010000', funct3: '110', opcode: OPCODE.OP       },
+  'sh3add.uw':  { isa: 'RV64B', fmt:  'R-type', funct7: '0010000', funct3: '110', opcode: OPCODE.OP_32    },
+  'slli.uw':    { isa: 'RV64B', fmt:  'I-type', funct7: '0000100', funct3: '001', opcode: OPCODE.OP_IMM_32},
+};
+
 // F instruction set
 export const ISA_F = {
   'flw':       { isa: 'RV32F', fmt: 'I-type', funct3: FP_WIDTH.S, opcode: OPCODE.LOAD_FP },
@@ -629,6 +642,10 @@ export const ISA_OP = {
   [ISA_M['divu'].funct7   + ISA_M['divu'].funct3]:    'divu',
   [ISA_M['rem'].funct7    + ISA_M['rem'].funct3]:     'rem',
   [ISA_M['remu'].funct7   + ISA_M['remu'].funct3]:    'remu',
+  // RV32B 
+  [ISA_B['sh1add'].funct7 + ISA_B['sh1add'].funct3]: 'sh1add',
+  [ISA_B['sh2add'].funct7 + ISA_B['sh2add'].funct3]: 'sh2add',
+  [ISA_B['sh3add'].funct7 + ISA_B['sh3add'].funct3]: 'sh3add',
 }
 
 export const ISA_OP_32 = {
@@ -644,6 +661,11 @@ export const ISA_OP_32 = {
   [ISA_M['divuw'].funct7 + ISA_M['divuw'].funct3]:  'divuw',
   [ISA_M['remw'].funct7  + ISA_M['remw'].funct3]:   'remw',
   [ISA_M['remuw'].funct7 + ISA_M['remuw'].funct3]:  'remuw',
+  // RV64B
+  [ISA_B['add.uw'   ].funct7 + ISA_B['add.uw'   ].funct3]:'add.uw',
+  [ISA_B['sh1add.uw'].funct7 + ISA_B['sh1add.uw'].funct3]:'sh1add.uw',
+  [ISA_B['sh2add.uw'].funct7 + ISA_B['sh2add.uw'].funct3]:'sh2add.uw',
+  [ISA_B['sh3add.uw'].funct7 + ISA_B['sh3add.uw'].funct3]:'sh3add.uw',
 }
 
 export const ISA_OP_64 = {
@@ -702,7 +724,9 @@ export const ISA_OP_IMM_32 = {
   [ISA_RV64I['srliw'].funct3]: {
     [ISA_RV64I['srliw'].shtyp]: 'srliw',
     [ISA_RV64I['sraiw'].shtyp]: 'sraiw',
-  }
+  },
+   //RV64B
+ [ISA_B[  'slli.uw'  ].funct3]:  'slli.uw',
 }
 
 export const ISA_OP_IMM_64 = {
@@ -1489,7 +1513,7 @@ export const FRAG = {
 export const ISA = Object.assign({},
   ISA_RV32I, ISA_RV64I, ISA_RV128I,
   ISA_Zifencei, ISA_Zicsr,
-  ISA_M, ISA_A, ISA_F, ISA_D, ISA_Q, ISA_C,
+  ISA_M, ISA_A, ISA_F, ISA_D, ISA_Q, ISA_C, ISA_B,
   ISA_Priv);
 
   /* Hierarchy of instructions per ISA subset */
@@ -1505,5 +1529,6 @@ export const ISA_Subsets = {
   D: ISA_D,
   Q: ISA_Q,
   C: ISA_C,
+  B: ISA_B,
   Priv: ISA_Priv
 }

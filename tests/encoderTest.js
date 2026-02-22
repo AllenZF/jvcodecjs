@@ -666,6 +666,7 @@ batchTests('Encoder Tests', [
     ['Enc - RV32C    - C2-CR     - c.mv', enc_rv32c_c2cr_cmv],
     ['Enc - RV32C    - C2-CR     - c.ebreak', enc_rv32c_c2cr_cebreak],
     ['Enc - RV32C    - C2-CR     - c.add', enc_rv32c_c2cr_cadd],
+    ['Enc - RV64B    - OP-IMM-32 - slli.uw', enc_rv64b_opimm32_slliw],
 ]);
 
 // Newline
